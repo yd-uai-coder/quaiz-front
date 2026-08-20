@@ -487,6 +487,13 @@ export function fieldsMatch<Keys extends string>(fieldA: Keys, fieldB: Keys, mes
     schema.refine(predicate as (data: z.output<T>) => boolean, { message, path: [fieldB] }) as unknown as T;
 }
 
+/** 2つのフィールドの値が一致しないことを要求する(ユーザー名とパスワードを同じにしない等)。 */
+export function fieldsNotEqual<Keys extends string>(fieldA: Keys, fieldB: Keys, message: string) {
+  const predicate: CrossFieldPredicate<Keys> = (data) => data[fieldA] !== data[fieldB];
+  return <T extends z.ZodObject<Record<Keys, z.ZodString>>>(schema: T) =>
+    schema.refine(predicate as (data: z.output<T>) => boolean, { message, path: [fieldB] }) as unknown as T;
+}
+
 /** containedFieldの値がcontainerFieldの値に含まれていないことを要求する(パスワードにユーザー名を含めない等)。 */
 export function fieldNotContained<Keys extends string>(
   containerField: Keys,

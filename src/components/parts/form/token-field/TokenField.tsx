@@ -18,18 +18,18 @@ export default function TokenField({ tokens, onRemove }: TokenItemProps){
       alignItems="center"
       gap="$2"
       flexWrap="wrap"
-    >
+      >
       {tokens.map((token) => (
         <XStack
           key={token}
           alignItems="center"
           gap="$1"
-          paddingHorizontal="$2"
-          paddingVertical="$1"
-          borderRadius="$3"
+          paddingHorizontal="$3"
+          borderRadius="$10"
           backgroundColor="$color4"
-        >
-          <Text>
+          flexShrink={1}
+          >
+          <Text fontSize="$2">
             {token}
           </Text>
           <Button

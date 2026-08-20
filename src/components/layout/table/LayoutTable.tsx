@@ -118,8 +118,8 @@ function LayoutTableImpl<T extends Record<string, ReactNode>>({
     <YStack
       borderWidth={1}
       borderColor="$borderColor"
-      borderRadius="$4"
-      overflow="hidden"
+      borderRadius="$2"
+      overflow="scroll"
       width="100%"
       minWidth={minWidth}
       flexShrink={minWidth ? 0 : undefined}

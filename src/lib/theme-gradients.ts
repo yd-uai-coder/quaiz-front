@@ -38,6 +38,17 @@ html.t_dark .appHeaderGradient {
 }
 `;
 
+// AppShell's page background in light mode only - dark mode is left as the
+// ambient theme background (unchanged). Applied via plain CSS gated on the
+// `t_light` class (same technique as BLUE_GREEN_GRADIENT_CSS above) rather
+// than React state, to avoid a flash before hydration.
+export const APP_BACKGROUND_LIGHT = "#F5F7FD";
+export const APP_BACKGROUND_CSS = `
+html.t_light .appBackground {
+  background-color: ${APP_BACKGROUND_LIGHT};
+}
+`;
+
 export function useBlueGreenGradientVivid(resolvedTheme: string | undefined) {
   return resolvedTheme === "dark"
     ? BLUE_GREEN_GRADIENT_VIVID_DARK

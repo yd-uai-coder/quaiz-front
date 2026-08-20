@@ -15,10 +15,23 @@ export type InputSuggestProps = {
   children: ReactElement<SuggestibleInputProps>;
   /** サジェスト候補の全件リスト */
   suggestions: string[];
+  /** 外部から値を制御したい場合に指定する(TokenInputのようなcloneElementベースの親から
+      value/onChangeTextとして注入されても正しく動作するようにするため)。指定時はこちらが
+      表示値の真実の値になる。 */
+  value?: string;
   /** 入力値が変化した(タイピング・候補選択いずれも)タイミングで呼ばれる */
   onValueChange?: (value: string) => void;
+  /** onValueChangeのエイリアス。SuggestibleInputProps(value/defaultValue/onChangeText)と
+      構造的に互換にすることで、InputSuggest自身をTokenInputのような別のcloneElementベースの
+      親コンポーネントの子として渡しても(value/onChangeTextを注入されるだけで)正しく動作する。 */
+  onChangeText?: (value: string) => void;
   /** ドロップダウンに表示する候補の最大件数(既定8) */
   maxSuggestions?: number;
+  /** 候補ポップオーバーのzIndex(既定400)。PopoverのPortal(実際に重なり順を決めるレイヤー)には
+      ルートの<Popover>のzIndexプロパティしか伝わらないため、必ずこの値をルートのPopoverへ渡す。
+      Sheet等、より高いzIndexの要素の中にネストする場合はそれを上回る値を指定しないと
+      候補が下に隠れて見えなくなる */
+  zIndex?: number;
 };
 
 /**
@@ -42,8 +55,17 @@ function normalizeSuggestText(text: string): string {
 // value/onChangeText(TamaguiのInputProps由来)というプロトコルだけに依存している。
 // 子要素の中身は関知せず、cloneElementでvalue/onChangeText/onFocusを注入するだけなので、
 // 見た目(ラベルの有無・レイアウト)は子コンポーネント側の実装にそのまま委ねられる。
-export function InputSuggest({ children, suggestions, onValueChange, maxSuggestions = 8 }: InputSuggestProps) {
-  const [value, setValue] = useState(children.props.value ?? children.props.defaultValue ?? "");
+export function InputSuggest({
+  children,
+  suggestions,
+  value: controlledValue,
+  onValueChange,
+  onChangeText,
+  maxSuggestions = 8,
+  zIndex = 400,
+}: InputSuggestProps) {
+  const [internalValue, setInternalValue] = useState(children.props.value ?? children.props.defaultValue ?? "");
+  const value = controlledValue ?? internalValue;
   const [open, setOpen] = useState(false);
   const normalizedSuggestions = useMemo(
     () =>
@@ -66,15 +88,17 @@ export function InputSuggest({ children, suggestions, onValueChange, maxSuggesti
   }, [value, normalizedSuggestions, maxSuggestions]);
     
   function handleChangeText(text: string) {
-    setValue(text);
+    setInternalValue(text);
     onValueChange?.(text);
+    onChangeText?.(text);
     children.props.onChangeText?.(text);
     setOpen(text.length > 0);
   }
 
   function selectSuggestion(suggestion: string) {
-    setValue(suggestion);
+    setInternalValue(suggestion);
     onValueChange?.(suggestion);
+    onChangeText?.(suggestion);
     setOpen(false);
   }
 
@@ -89,10 +113,14 @@ export function InputSuggest({ children, suggestions, onValueChange, maxSuggesti
   });
 
   return (
-    <Popover open={open && filtered.length > 0} onOpenChange={setOpen} placement="bottom-start">
+    <Popover
+      open={open && filtered.length > 0}
+      onOpenChange={setOpen}
+      placement="bottom-start"
+      zIndex={zIndex}
+    >
       <Popover.Trigger asChild>{clonedChild}</Popover.Trigger>
       <Popover.Content
-        zIndex={400}
         padding="$2"
         borderWidth={1}
         borderColor="$borderColor"

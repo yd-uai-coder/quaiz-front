@@ -11,6 +11,7 @@ export type InputSimpleTextProps = InputProps & {
   label?: string;
   labelWidth?: number | SizeTokens;
   status?: FormStatus;
+  marginBottom?: number | SizeTokens;
 };
 
 // InputSuggest(サジェスト機能)がPopover.Trigger asChild経由でこのコンポーネントに
@@ -28,6 +29,7 @@ const InputSimpleText = forwardRef<TamaguiElement, InputSimpleTextProps>(functio
     size,
     id,
     width = 300,
+    marginBottom = "$3",
     ...inputProps
   },
   ref,
@@ -38,7 +40,7 @@ const InputSimpleText = forwardRef<TamaguiElement, InputSimpleTextProps>(functio
 
   return (
     <Theme name={STATUS_THEME[effectiveStatus]}>
-      <YStack width={width} marginBottom="$3">
+      <YStack width={width} marginBottom={marginBottom}>
         <XStack
           flexDirection="column"
           alignItems="flex-start"

@@ -30,10 +30,10 @@ export function Header() {
       <H3
         flexShrink={1}
         minWidth={0}
-        fontSize="$7"
-        $md={{ fontSize: "$9" }}
+        fontSize="$10"
+        color="green"
       >
-        Next.js + Tamagui Templates
+        QUAIz
       </H3>
       <ThemeToggleButton />
     </XStack>

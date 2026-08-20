@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import { cloneElement, useState } from "react";
-import { Form, YStack } from "tamagui";
+import { Form, XStack, YStack } from "tamagui";
 import { StyledButton } from "@/components/parts/styled/StyledButton";
 
 import TokenField from "@/components/parts/form/token-field/TokenField";
@@ -13,70 +13,87 @@ type TokenInputChildProps = {
   onChangeText?: (text: string) => void;
 };
 
-type TokenInputProps = {
-  /** InputSimpleText や Tamagui の Input を1つ渡す */
+export type TokenInputProps = {
+  /** InputSimpleText や Tamagui の Input、InputSuggestなどを1つ渡す
+   *  (value/defaultValue/onChangeTextを中継するものであれば何でもよい) */
   children: ReactElement<TokenInputChildProps>;
   /** 追加前の入力チェック */
   onBeforeSubmit?: () => boolean | Promise<boolean>;
+  /** 登録できるトークン数の上限(未指定なら無制限) */
+  maxTokens?: number;
+  /** 1トークンあたりの最大文字数(未指定なら無制限)。超える場合は追加しない */
+  maxLength?: number;
+  /** 制御したい場合のトークン配列。省略時は内部stateで管理する(非制御、既存動作のまま) */
+  value?: string[];
+  /** valueを指定した場合、トークンの追加/削除のたびに呼ばれる */
+  onChange?: (tokens: string[]) => void;
 };
 
 export default function TokenInput({
   children,
   onBeforeSubmit,
+  maxTokens,
+  maxLength,
+  value,
+  onChange,
 }: TokenInputProps) {
   // 入力中の文字列
   const [inputValue, setInputValue] = useState(
     children.props.value ?? children.props.defaultValue ?? ""
   );
 
-  // 登録済みトークン
-  const [tokens, setTokens] = useState<string[]>([]);
+  // 登録済みトークン(valueが渡されていればそちらが真実の値になる制御コンポーネント、
+  // 未指定なら内部stateで管理する非制御コンポーネントとして動く)
+  const [internalTokens, setInternalTokens] = useState<string[]>([]);
+  const tokens = value ?? internalTokens;
+  const setTokens = onChange ?? setInternalTokens;
 
-  function addToken() {
+  const isFull = maxTokens !== undefined && tokens.length >= maxTokens;
+
+  async function addToken() {
     const text = inputValue.trim();
 
     if (!text) return;
     if (tokens.includes(text)) return;
+    if (isFull) return;
+    if (maxLength !== undefined && text.length > maxLength) return;
 
-    setTokens((prev) => [...prev, text]);
+    if (onBeforeSubmit) {
+      const ok = await onBeforeSubmit();
+      if (!ok) return;
+    }
+
+    setTokens([...tokens, text]);
     setInputValue("");
   }
 
-  function removeToken(value: string) {
-    setTokens((prev) => prev.filter((token) => token !== value));
+  function removeToken(token: string) {
+    setTokens(tokens.filter((t) => t !== token));
   }
 
-  // 子のInputへvalueとonChangeTextを注入
+  // 子のInputへvalueとonChangeTextを注入。InputSuggestのようなラッパーコンポーネントも
+  // 同じvalue/onChangeText契約(SuggestibleInputProps互換)に対応していれば、
+  // TokenInput側で特別扱いすることなくそのままネストして使える。
   const clonedChild = cloneElement(children, {
     value: inputValue,
     onChangeText: setInputValue,
   });
 
   return (
-    <YStack gap="$4">
+    <YStack gap="$2">
       <Form
         gap="$2"
-        borderWidth={1}
-        borderRadius="$4"
-        padding="$6"
-        onSubmit={async () => {
-          if (onBeforeSubmit) {
-            const ok = await onBeforeSubmit();
-            if (!ok) return;
-          }
-
-          addToken();
-        }}
+        onSubmit={addToken}
       >
-        {clonedChild}
-
-        <Form.Trigger asChild>
-          <StyledButton>
-            追加
-          </StyledButton>
-        </Form.Trigger>
+        <XStack gap="$2">
+          {clonedChild}
+          <Form.Trigger asChild>
+            <StyledButton disabled={isFull}>
+              追加
+            </StyledButton>
+          </Form.Trigger>
+        </XStack>
       </Form>
-
       <TokenField
         tokens={tokens}
         onRemove={removeToken}

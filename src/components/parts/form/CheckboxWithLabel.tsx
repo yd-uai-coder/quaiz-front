@@ -17,6 +17,7 @@ export function CheckboxWithLabel({
   id: idProp,
   width = 300,
   justifyContent="flex-start",
+  marginBottom = "$3",
   ...checkboxProps
 }: CheckboxProps & {
   errorMessage?: string
@@ -24,13 +25,14 @@ export function CheckboxWithLabel({
   labelWidth?: number | SizeTokens
   status?: FormStatus
   width?: number | SizeTokens
+  marginBottom?: number | SizeTokens
 }) {
   const generatedId = useId()
   const id = idProp ?? generatedId
   const effectiveStatus = disabled ? 'disabled' : errorMessage ? 'error' : status
   return (
     <Theme name={STATUS_THEME[effectiveStatus]}>
-      <YStack width={width} marginBottom="$3">
+      <YStack width={width} marginBottom={marginBottom}>
         <XStack alignItems="center" gap="$2" justifyContent={justifyContent}>
           <Checkbox id={id} size={size} disabled={disabled} borderColor="$color7" {...checkboxProps}>
             <Checkbox.Indicator>
