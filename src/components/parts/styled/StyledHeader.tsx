@@ -28,6 +28,7 @@ export function StyledHeader({
       borderColor={borderColor}
       borderWidth={borderWidth}
       borderRadius={borderRadius}
+      margin="$2"
       {...props}
     >
       {label}

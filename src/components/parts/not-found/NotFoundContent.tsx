@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { H1, H4, Text, XStack, YStack } from "tamagui";
 import { Column } from "@/components/parts/column/Column";
 import { MENU_TREE } from "@/lib/menu-tree";
+import { GuardedLink } from "@/components/parts/auth/GuardedLink";
 import menuStyles from "@/components/layout/Menu.module.css";
 
 function menuGroupColumns() {
@@ -13,9 +13,9 @@ function menuGroupColumns() {
       <YStack gap="$1.5">
         {group.children.map((item) => (
           <Text key={item.href} fontSize="$3" color="$color11">
-            <Link href={item.href} className={menuStyles.navLink}>
+            <GuardedLink href={item.href} className={menuStyles.navLink}>
               {item.label}
-            </Link>
+            </GuardedLink>
           </Text>
         ))}
       </YStack>

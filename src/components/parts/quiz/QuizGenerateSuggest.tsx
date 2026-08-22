@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { z } from "zod";
-import { XStack, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
 import { InputSuggest } from "@/components/parts/form/input/InputSuggest";
 import  TokenInput  from "@/components/parts/form/TokenInput";
@@ -20,7 +20,15 @@ function validateKeyword(value: string): string | undefined {
   return result.success ? undefined : result.error.issues[0]?.message;
 }
 
-export function QuizGenerateSuggest({ suggestions }: { suggestions: string[] }) {
+const KEYWORDS_MAX_COUNT = 3;
+
+export type QuizGenerateSuggestProps = {
+  suggestions: string[];
+  value: string[];
+  onChange: (tokens: string[]) => void;
+};
+
+export function QuizGenerateSuggest({ suggestions, value, onChange }: QuizGenerateSuggestProps) {
   const [simpleValue, setSimpleValue] = useState("");
   const [simpleTouched, setSimpleTouched] = useState(false);
 
@@ -28,7 +36,7 @@ export function QuizGenerateSuggest({ suggestions }: { suggestions: string[] }) 
 
   return (
     <YStack gap="$6">
-      <TokenInput maxLength={KEYWORD_MAX_LENGTH}>
+      <TokenInput value={value} onChange={onChange} maxTokens={KEYWORDS_MAX_COUNT} maxLength={KEYWORD_MAX_LENGTH}>
         <InputSuggest suggestions={suggestions} onValueChange={setSimpleValue}>
           <InputSimpleText
             label="キーワード"

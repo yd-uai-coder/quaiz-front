@@ -1,30 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { H1, H2,  Paragraph, Text, YStack,XStack } from "tamagui";
 import { Hero } from "@/components/parts/hero/Hero";
 import { StyledButton } from "@/components/parts/styled/StyledButton";
 import { LayoutList } from "@/components/layout/list/LayoutList";
 import { ListCard } from "@/components/parts/card/ListCard";
 import { Column } from "@/components/parts/column/Column";
-import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/parts/quiz/QuizListItemsConfig";
-
+import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/parts/quiz/QuizListItemsConfig";
+import { useQuizzes } from "@/lib/hooks/useQuizzes";
+import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
+import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
+import { GuardedLink } from "@/components/parts/auth/GuardedLink";
 
 const HERO_IMAGE = "https://dummyimage.com/1200x800/b3e687/ffffff&text=Next.js_Tamagui";
 
-const SAMPLE_CATEGORIES = ["1.カテゴリ1", "2.カテゴリ2", "3.カテゴリ3", "4.カテゴリ4"];
-
-const NEW_QUIZZES: QuizRow[] = Array.from({ length: 5 }, (_, index) => ({
-  id: String(index + 1),
-  タイトル: "クイズのタイトルが入ります。",
-  カテゴリ: "カテゴリ(仮)",
-  キーワード1: "キーワード(仮)",
-  キーワード2: "キーワード(仮)",
-  キーワード3: "キーワード(仮)",
-  お気に入り: false,
-  間違えた問題: false,
-  作成日: "2026-08-01",
-}));
+const RANKING_LIMIT = 4;
 
 //Heroのコンテンツ
 function IntroduceContents() {
@@ -40,28 +32,28 @@ function IntroduceContents() {
           遊んでみる
         </H2>
         <YStack alignItems="center">
-          <Link href="">
-            <StyledButton 
+          <GuardedLink href="/quiz/generate">
+            <StyledButton
               marginTop="$4"
               width={320}
               theme="blue"
               >
               クイズをつくる
             </StyledButton>
-          </Link>
-          <Link href="">
-            <StyledButton 
+          </GuardedLink>
+          <GuardedLink href="/my-page">
+            <StyledButton
               marginTop="$4"
               width={320}>
               マイページへ
             </StyledButton>
-          </Link>
+          </GuardedLink>
         </YStack>
           <XStack justifyContent="space-around" width={300}>
-            <Link href="">
+            <Link href="/login">
               <Text>ログイン</Text>
             </Link>
-            <Link href="">
+            <Link href="/register">
               <Text>ユーザー登録</Text>
             </Link>
           </XStack>
@@ -70,6 +62,13 @@ function IntroduceContents() {
 }
 
 export default function Home() {
+  const { quizzes, status: quizzesStatus, error: quizzesError } = useQuizzes({ limit: 5 });
+  const { categoryRanking, status: categoryRankingStatus, error: categoryRankingError } =
+    useCategoryRanking(RANKING_LIMIT);
+  const { keywordRanking, status: keywordRankingStatus, error: keywordRankingError } =
+    useKeywordRanking(RANKING_LIMIT);
+  const router = useRouter();
+
   return (
     <YStack gap="$8" paddingVertical="$4">
       <Hero 
@@ -105,26 +104,51 @@ export default function Home() {
         gap="$4"
       >
         <H2 textAlign="center" color="orange">新着クイズ</H2>
-        <LayoutList maxWidth={900} data={NEW_QUIZZES} itemConfig={QUIZ_LIST_ITEMS_CONFIG} />
+
+        {quizzesStatus === "loading" || quizzesStatus === "idle" ? (
+          <Text>読み込み中...</Text>
+        ) : quizzesStatus === "error" ? (
+          <Text color="$red9">{quizzesError}</Text>
+        ) : (
+          <>
+            <LayoutList
+              maxWidth={900}
+              data={quizzes}
+              itemConfig={QUIZ_LIST_ITEMS_CONFIG}
+              getRowKey={(row) => row.id}
+              onItemClick={(row) => router.push(`/quiz/${row.id}`)}
+            />
+          </>
+        )}
+
+
       </YStack>
       <XStack flexDirection="column" $md={{ flexDirection: "row" }} gap="$4">
         <Column flexGrow={1}>
-          <ListCard 
-            title="人気のカテゴリ"
-            titleColor="$green9"
-            backgroundColor="white"
-            list={SAMPLE_CATEGORIES}
-            columns={{ base: 2, md: 2 }}
+          {categoryRankingStatus === "error" ? (
+            <Text color="$red9">{categoryRankingError}</Text>
+          ) : (
+            <ListCard
+              title="人気のカテゴリ"
+              titleColor="$green9"
+              backgroundColor="white"
+              list={categoryRanking.map((c) => ({ label: c.name, href: `/quiz?category=${c.id}` }))}
+              columns={{ base: 2, md: 2 }}
             />
+          )}
         </Column>
         <Column flexGrow={1}>
-          <ListCard
-            title="人気のキーワード"
-            titleColor="$blue9"
-            backgroundColor="white"
-            list={SAMPLE_CATEGORIES}
-            columns={{ base: 2, md: 2 }}
+          {keywordRankingStatus === "error" ? (
+            <Text color="$red9">{keywordRankingError}</Text>
+          ) : (
+            <ListCard
+              title="人気のキーワード"
+              titleColor="$blue9"
+              backgroundColor="white"
+              list={keywordRanking.map((k) => ({ label: k.keyword, href: `/quiz?keyword=${encodeURIComponent(k.keyword)}` }))}
+              columns={{ base: 2, md: 2 }}
             />
+          )}
         </Column>
       </XStack>
     </YStack>

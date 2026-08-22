@@ -1,15 +1,20 @@
 "use client";
 
+import { Suspense, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Card, YStack } from "tamagui";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Card, Text, YStack } from "tamagui";
 import { StyledHeader } from "@/components/parts/styled/StyledHeader";
 import { StyledButton } from "@/components/parts/styled/StyledButton";
 import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
 import InputEmail from "@/components/parts/form/input/InputEmail";
 import InputPassword from "@/components/parts/form/input/InputPassword";
 import { applyRules, requiredText, validEmail, fieldsMatch, fieldsNotEqual } from "@/lib/schemas/validation-rules";
+import { fetchRegister } from "@/lib/api/endpoints";
+import { useAuthStore } from "@/lib/stores/auth-store";
+import { useHasMounted } from "@/lib/hooks/useHasMounted";
 
 const registerSchema = applyRules(
   z.object({
@@ -25,13 +30,53 @@ const registerSchema = applyRules(
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterPageContent />
+    </Suspense>
+  );
+}
+
+function RegisterPageContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const mounted = useHasMounted();
+  const accessToken = useAuthStore((s) => s.accessToken);
+  const login = useAuthStore((s) => s.login);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const { control, handleSubmit } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: { username: "", email: "", password: "", passwordConfirm: "" },
   });
 
-  function onRegister(values: RegisterFormValues) {
-    console.log("register", values);
+  const redirect = searchParams.get("redirect");
+  const redirectTarget = redirect && redirect.startsWith("/") ? redirect : null;
+
+  // ログイン中に登録ページへ来た場合は、本来の行き先(あれば)かマイページへ誘導する。
+  useEffect(() => {
+    if (mounted && accessToken) router.push(redirectTarget ?? "/my-page");
+  }, [mounted, accessToken, redirectTarget, router]);
+
+  if (!mounted || accessToken) return null;
+
+  async function onRegister(values: RegisterFormValues) {
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      await fetchRegister({ email: values.email, password: values.password, display_name: values.username });
+      // 登録APIはトークンを返さないため、続けてログインして自動的にログイン状態にする。
+      const ok = await login(values.email, values.password);
+      if (ok) {
+        router.push(redirectTarget ?? "/");
+      } else {
+        setSubmitError("登録は完了しましたが、自動ログインに失敗しました。ログイン画面からログインしてください。");
+      }
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message : "登録に失敗しました");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -101,7 +146,10 @@ export default function RegisterPage() {
           )}
         />
       </YStack>
-      <StyledButton onPress={handleSubmit(onRegister)}>登録する</StyledButton>
+      {submitError ? <Text color="$red9">{submitError}</Text> : null}
+      <StyledButton disabled={submitting} onPress={handleSubmit(onRegister)}>
+        登録する
+      </StyledButton>
     </Card>
   );
 }

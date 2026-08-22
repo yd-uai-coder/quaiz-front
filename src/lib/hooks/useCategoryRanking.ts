@@ -1,0 +1,15 @@
+"use client";
+
+import { useEffect } from "react";
+import { useCategoryStore } from "@/lib/stores/category-store";
+
+export function useCategoryRanking(limit?: number) {
+  const { ranking, rankingStatus, rankingError, fetchRanking } = useCategoryStore();
+
+  useEffect(() => {
+    fetchRanking(limit);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [limit]);
+
+  return { categoryRanking: ranking, status: rankingStatus, error: rankingError };
+}

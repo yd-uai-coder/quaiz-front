@@ -1,5 +1,6 @@
 "use client";
 
+import { YStack } from "tamagui";
 import SelectGroupWithLabel from "@/components/parts/form/SelectGroupWithLabel";
 import { CheckboxWithLabel } from "@/components/parts/form/CheckboxWithLabel";
 import { InputSuggest } from "@/components/parts/form/input/InputSuggest";
@@ -10,21 +11,14 @@ import {
   type DataFilterMultipleFieldConfig,
 } from "@/components/parts/data/DataFilterMultiple";
 import type { QuizRow } from "@/components/parts/quiz/QuizListItemsConfig";
-
-export const QUIZ_CATEGORIES = ["カテゴリ1", "カテゴリ2", "カテゴリ3"];
-
-export const QUIZ_KEYWORD_SUGGESTIONS = [
-  "アルゴリズム",
-  "データベース",
-  "ネットワーク",
-  "セキュリティ",
-  "プログラミング",
-  "数学",
-];
+import { useCategories } from "@/lib/hooks/useCategories";
+import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
+import { useKeywords } from "@/lib/hooks/useKeywords";
 
 // カテゴリ用Selectの「すべて」を表す値。空文字列だとTamagui/Radixの内部的な
 // 「未選択」扱いと衝突しうるため、明示的なsentinel値にしている。
 const CATEGORY_ALL = "all";
+const DIFFICULTY_ALL = "all";
 
 // この絞込パネルはButtonWithSheetのSheet(zIndex={100_000})の中に表示される。
 // Select/InputSuggestの候補ポップオーバーは既定zIndex(400)のままだとSheetの下に隠れて
@@ -33,30 +27,62 @@ const CATEGORY_ALL = "all";
 // 桁を1つ以上余裕を持たせて確実に上回るようにしている。
 const ABOVE_SHEET_ZINDEX = 1_000_000;
 
+// フィールド定義自体(QUIZ_FILTER_FIELDS)はモジュールスコープの定数のためhookを直接
+// 呼べない。renderが返すJSX要素として小さなコンポーネントを介することでフックの
+// ルールを満たしつつ、カテゴリ一覧を実データ(useCategories)から取得する。
+function CategoryFilterSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const { categories } = useCategories();
+  return (
+    <SelectGroupWithLabel
+      label="カテゴリー"
+      labelWidth={60}
+      items={[{ value: CATEGORY_ALL, label: "すべて" }, ...categories.map((c) => ({ value: c.id, label: c.name }))]}
+      value={value}
+      onValueChange={onChange}
+      zIndex={ABOVE_SHEET_ZINDEX}
+    />
+  );
+}
+
 const categoryField = defineDataFilterMultipleField<QuizRow, string>({
   id: "category",
   label: "カテゴリ",
   initialValue: CATEGORY_ALL,
-  match: (row, value) => value === CATEGORY_ALL || row.カテゴリ === value,
-  render: (value, onChange) => (
+  match: (row, value) => value === CATEGORY_ALL || row.category.id === value,
+  render: (value, onChange) => <CategoryFilterSelect value={value} onChange={onChange} />,
+});
+
+// カテゴリと同じ理由でラッパーコンポーネントを介してuseDifficultyLevelsを呼ぶ。
+function DifficultyFilterSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const { difficultyLevels } = useDifficultyLevels();
+  return (
     <SelectGroupWithLabel
-      label="カテゴリ"
-      labelWidth={80}
-      width={220}
-      items={[{ value: CATEGORY_ALL, label: "すべて" }, ...QUIZ_CATEGORIES.map((c) => ({ value: c, label: c }))]}
+      label="むずかしさ"
+      labelWidth={60}
+      items={[
+        { value: DIFFICULTY_ALL, label: "すべて" },
+        ...difficultyLevels.map((d) => ({ value: d.id, label: d.name })),
+      ]}
       value={value}
       onValueChange={onChange}
       zIndex={ABOVE_SHEET_ZINDEX}
-      flexFrow={1}
     />
-  ),
+  );
+}
+
+const difficultyField = defineDataFilterMultipleField<QuizRow, string>({
+  id: "difficulty",
+  label: "むずかしさ",
+  initialValue: DIFFICULTY_ALL,
+  match: (row, value) => value === DIFFICULTY_ALL || row.difficulty_level.id === value,
+  render: (value, onChange) => <DifficultyFilterSelect value={value} onChange={onChange} />,
 });
 
 const favoriteField = defineDataFilterMultipleField<QuizRow, boolean>({
   id: "favoriteOnly",
   label: "お気に入り",
   initialValue: false,
-  match: (row, value) => !value || row.お気に入り,
+  match: (row, value) => !value || (row.my_attempt?.is_favorite ?? false),
   render: (value, onChange) => (
     <CheckboxWithLabel
       label="お気に入りのみ"
@@ -71,7 +97,7 @@ const incorrectField = defineDataFilterMultipleField<QuizRow, boolean>({
   id: "incorrectOnly",
   label: "間違えた問題",
   initialValue: false,
-  match: (row, value) => !value || row.間違えた問題,
+  match: (row, value) => !value || row.my_attempt?.corrected === false,
   render: (value, onChange) => (
     <CheckboxWithLabel
       label="間違えた問題のみ"
@@ -86,33 +112,48 @@ const incorrectField = defineDataFilterMultipleField<QuizRow, boolean>({
 const KEYWORDS_MAX_COUNT = 3;
 const KEYWORD_MAX_LENGTH = 10;
 
-// キーワードは複数(最大3件)登録でき、クイズ自身のキーワード1〜3のいずれかと一致すれば
-// 表示対象(OR)。TokenInput(value/onChangeで制御、maxTokensで上限指定)にInputSuggestを
-// そのままネストして使う(InputSuggestがvalue/onChangeTextを中継できるよう改良済みのため、
-// TokenInput側は何も特別扱いしていない)。
-const keywordsField = defineDataFilterMultipleField<QuizRow, string[]>({
-  id: "keywords",
-  label: "キーワード",
-  initialValue: [],
-  match: (row, value) =>
-    value.length === 0 || value.some((kw) => [row.キーワード1, row.キーワード2, row.キーワード3].includes(kw)),
-  render: (value, onChange) => (
+// カテゴリと同じ理由でラッパーコンポーネントを介してuseKeywordsを呼ぶ。TokenInput
+// (value/onChangeで制御、maxTokensで上限指定)にInputSuggestをそのままネストして使う
+// (InputSuggestがvalue/onChangeTextを中継できるよう改良済みのため、TokenInput側は
+// 何も特別扱いしていない)。
+function KeywordsFilterInput({
+  value,
+  onChange,
+}: {
+  value: string[];
+  onChange: (value: string[]) => void;
+}) {
+  const { keywords } = useKeywords();
+  return (
+    <YStack gap="$6">
       <TokenInput
-        flexFrow={2}
         value={value}
         onChange={onChange}
         maxTokens={KEYWORDS_MAX_COUNT}
         maxLength={KEYWORD_MAX_LENGTH}
       >
-        <InputSuggest suggestions={QUIZ_KEYWORD_SUGGESTIONS} zIndex={ABOVE_SHEET_ZINDEX}>
-          <InputSimpleText label="キーワード" placeholder="例: アルゴリズム" labelWidth={80} width={220} marginBottom={0} />
+        <InputSuggest suggestions={keywords.map((k) => k.keyword)} zIndex={ABOVE_SHEET_ZINDEX}>
+          <InputSimpleText label="キーワード" placeholder="例: アルゴリズム" labelWidth={60} marginBottom={0} />
         </InputSuggest>
       </TokenInput>
-  ),
+    </YStack>
+  );
+}
+
+// キーワードは複数(最大3件)登録でき、クイズ自身のキーワードのいずれかと一致すれば
+// 表示対象(OR)。
+const keywordsField = defineDataFilterMultipleField<QuizRow, string[]>({
+  id: "keywords",
+  label: "キーワード",
+  initialValue: [],
+  match: (row, value) =>
+    value.length === 0 || value.some((kw) => row.keywords.some((k) => k.keyword === kw)),
+  render: (value, onChange) => <KeywordsFilterInput value={value} onChange={onChange} />,
 });
 
 export const QUIZ_FILTER_FIELDS: DataFilterMultipleFieldConfig<QuizRow>[] = [
   categoryField,
+  difficultyField,
   keywordsField,
   favoriteField,
   incorrectField,

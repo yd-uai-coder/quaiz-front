@@ -18,6 +18,13 @@ function shuffle<T>(items: T[]): T[] {
  * タイミングで初めてシャッフルする(Math.random()由来のhydrationミスマッチを避けるため)。
  * この初回シャッフルにより、このフックを呼ぶコンポーネントがマウントされるたびに並び順が
  * 変わる。reshuffle()を呼ぶと任意のタイミングで再シャッフルできる。
+ *
+ * items.length(件数)の変化でも再シャッフルする。hasMountedはhydration後の最初の
+ * クライアントレンダーでほぼ即座にtrueへ切り替わるため、itemsが非同期取得中でまだ
+ * 空配列の場合、そのタイミングで「空配列をシャッフルした空配列」が確定してしまい、
+ * 後からデータが届いても(items自体は依存配列に含めていないため)再計算されず空のまま
+ * 固まるバグがあった。items自体(参照)は引き続き依存配列から除外する(呼び出し元が
+ * 毎レンダー新しい配列参照を渡してくる場合に無駄な再シャッフルをしないため)。
  */
 export function useShuffle<T>(items: T[]) {
   const hasMounted = useHasMounted();
@@ -28,7 +35,7 @@ export function useShuffle<T>(items: T[]) {
     // items自体の参照変化では再シャッフルしない(呼び出し元が毎レンダー新しい配列参照を
     // 渡してくる場合でも、マウント時とreshuffle()呼び出し時のみシャッフルする設計のため)。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [hasMounted, version],
+    [hasMounted, version, items.length],
   );
 
   function reshuffle() {

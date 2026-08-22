@@ -1,21 +1,26 @@
 "use client";
 
-import { AlertDialog, Label, Text, XStack, YStack } from "tamagui";
+import Link from "next/link";
+import { Dialog, Label, Text, XStack, YStack } from "tamagui";
 import { StyledButton } from "@/components/parts/styled/StyledButton";
 
 export type DialogContentAnswerProps = {
   is_correct: boolean;
-  answer?: string;
-  commentary?: string;
+  answer: string;
+  commentary: string;
+  difficultyLevelName?: string;
+  onFavorite?: () => void;
 };
 
 export function DialogContentAnswer({
   is_correct,
-  answer = "正解の選択肢。ｻﾝﾌﾟﾙﾃｷｽﾄｻﾝﾌﾟﾙﾃｷｽﾄｻﾝﾌﾟﾙﾃｷｽﾄｻﾝﾌﾟﾙﾃｷｽﾄｻﾝﾌﾟﾙﾃｷｽﾄｻﾝﾌﾟﾙﾃｷｽﾄ",
-  commentary = "問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプルテキスト。問題の解説が入ります。問題の解説。サンプ",
+  answer,
+  commentary,
+  difficultyLevelName,
+  onFavorite,
 }: DialogContentAnswerProps) {
   return (
-    <AlertDialog.Content
+    <Dialog.Content
       elevate
       key="content"
       transition={[
@@ -38,11 +43,11 @@ export function DialogContentAnswer({
     >
       <YStack gap="$4">
         {is_correct ? (
-          <AlertDialog.Title color="$red9">正解！！</AlertDialog.Title>
+          <Dialog.Title color="$red9">正解！！</Dialog.Title>
         ) : (
-          <AlertDialog.Title color="$blue9">残念...</AlertDialog.Title>
+          <Dialog.Title color="$blue9">残念...</Dialog.Title>
         )}
-        <AlertDialog.Description>
+        <Dialog.Description >
           <Label size="$6" lineHeight="$6" fontWeight="bold">
             【正解は】
           </Label>
@@ -55,19 +60,26 @@ export function DialogContentAnswer({
           <Text display="block">
             {commentary}
           </Text>
-        </AlertDialog.Description>
-        <YStack marginTop="$6" gap="$4">
+          {difficultyLevelName ? (
+            <Text display="block" marginTop="$6" color="$color11" fontSize="$5">
+              この問題のレベル：{difficultyLevelName}
+            </Text>
+          ) : null}
+        </Dialog.Description>
+        <YStack marginTop="$4" gap="$4">
           <Text fontSize="$8" color="$orange10" textAlign="center">この問題は気に入りましたか？？</Text>
           <XStack gap="$10" justifyContent="center">
-            <AlertDialog.Action asChild>
-              <StyledButton fontSize="$6" theme="blue">お気に入りにする</StyledButton>
-            </AlertDialog.Action>
-            <AlertDialog.Action asChild>
+            <Dialog.Close asChild>
+              <StyledButton fontSize="$6" theme="blue" onPress={onFavorite}>
+                お気に入りにする
+              </StyledButton>
+            </Dialog.Close>
+            <Link href="/my-page">
               <StyledButton fontSize="$6" theme="green">マイページへ</StyledButton>
-            </AlertDialog.Action>
+            </Link>
           </XStack>
         </YStack>
       </YStack>
-    </AlertDialog.Content>
+    </Dialog.Content>
   );
 }

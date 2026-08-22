@@ -7,6 +7,8 @@ import { Menu } from "./Menu";
 import { Footer } from "./Footer";
 import { HEADER_HEIGHT, FOOTER_HEIGHT } from "./layout-constants";
 import { APP_BACKGROUND_CSS } from "@/lib/theme-gradients";
+import { UserMenu } from "./UserMenu";
+
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -15,11 +17,17 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Header />
       <Menu />
       <YStack
-        paddingTop={HEADER_HEIGHT + 16}
+        paddingTop={HEADER_HEIGHT
+        }
         paddingBottom={FOOTER_HEIGHT + 16}
-        paddingHorizontal="$3"
-        $md={{ paddingHorizontal: "$6" }}
+        paddingHorizontal="$2"
+        $md={
+          { paddingHorizontal: "$6"}
+        }
       >
+        <YStack alignItems="end">
+            <UserMenu/>
+        </YStack>
         {children}
       </YStack>
       <Footer />

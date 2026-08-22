@@ -85,7 +85,7 @@ export default function TokenInput({
         gap="$2"
         onSubmit={addToken}
       >
-        <XStack gap="$2">
+        <XStack gap="$2" flexWrap="wrap">
           {clonedChild}
           <Form.Trigger asChild>
             <StyledButton disabled={isFull}>

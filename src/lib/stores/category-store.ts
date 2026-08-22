@@ -1,0 +1,45 @@
+import { create } from "zustand";
+import { fetchCategories, fetchCategoryRanking } from "@/lib/api/endpoints";
+import type { AsyncStatus, CategoryRanking, CategoryRead } from "@/lib/api/types";
+
+type CategoryStore = {
+  items: CategoryRead[];
+  status: AsyncStatus;
+  error: string | null;
+  fetch: () => Promise<void>;
+
+  ranking: CategoryRanking[];
+  rankingStatus: AsyncStatus;
+  rankingError: string | null;
+  fetchRanking: (limit?: number) => Promise<void>;
+};
+
+export const useCategoryStore = create<CategoryStore>((set, get) => ({
+  items: [],
+  status: "idle",
+  error: null,
+  fetch: async () => {
+    if (get().status === "loading") return;
+    set({ status: "loading", error: null });
+    try {
+      const items = await fetchCategories();
+      set({ items, status: "success" });
+    } catch (e) {
+      set({ status: "error", error: e instanceof Error ? e.message : "取得に失敗しました" });
+    }
+  },
+
+  ranking: [],
+  rankingStatus: "idle",
+  rankingError: null,
+  fetchRanking: async (limit) => {
+    if (get().rankingStatus === "loading") return;
+    set({ rankingStatus: "loading", rankingError: null });
+    try {
+      const ranking = await fetchCategoryRanking(limit);
+      set({ ranking, rankingStatus: "success" });
+    } catch (e) {
+      set({ rankingStatus: "error", rankingError: e instanceof Error ? e.message : "取得に失敗しました" });
+    }
+  },
+}));

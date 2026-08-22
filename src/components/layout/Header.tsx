@@ -35,7 +35,9 @@ export function Header() {
       >
         QUAIz
       </H3>
-      <ThemeToggleButton />
+      <XStack gap="$2" alignItems="center">
+        <ThemeToggleButton />
+      </XStack>
     </XStack>
   );
 }

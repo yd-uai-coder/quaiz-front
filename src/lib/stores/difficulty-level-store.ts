@@ -1,0 +1,26 @@
+import { create } from "zustand";
+import { fetchDifficultyLevels } from "@/lib/api/endpoints";
+import type { AsyncStatus, DifficultyLevelRead } from "@/lib/api/types";
+
+type DifficultyLevelStore = {
+  items: DifficultyLevelRead[];
+  status: AsyncStatus;
+  error: string | null;
+  fetch: () => Promise<void>;
+};
+
+export const useDifficultyLevelStore = create<DifficultyLevelStore>((set, get) => ({
+  items: [],
+  status: "idle",
+  error: null,
+  fetch: async () => {
+    if (get().status === "loading") return;
+    set({ status: "loading", error: null });
+    try {
+      const items = await fetchDifficultyLevels();
+      set({ items, status: "success" });
+    } catch (e) {
+      set({ status: "error", error: e instanceof Error ? e.message : "取得に失敗しました" });
+    }
+  },
+}));

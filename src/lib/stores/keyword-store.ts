@@ -1,0 +1,45 @@
+import { create } from "zustand";
+import { fetchKeywordRanking, fetchKeywords } from "@/lib/api/endpoints";
+import type { AsyncStatus, KeywordRanking, KeywordRead } from "@/lib/api/types";
+
+type KeywordStore = {
+  items: KeywordRead[];
+  status: AsyncStatus;
+  error: string | null;
+  fetch: () => Promise<void>;
+
+  ranking: KeywordRanking[];
+  rankingStatus: AsyncStatus;
+  rankingError: string | null;
+  fetchRanking: (limit?: number) => Promise<void>;
+};
+
+export const useKeywordStore = create<KeywordStore>((set, get) => ({
+  items: [],
+  status: "idle",
+  error: null,
+  fetch: async () => {
+    if (get().status === "loading") return;
+    set({ status: "loading", error: null });
+    try {
+      const items = await fetchKeywords();
+      set({ items, status: "success" });
+    } catch (e) {
+      set({ status: "error", error: e instanceof Error ? e.message : "取得に失敗しました" });
+    }
+  },
+
+  ranking: [],
+  rankingStatus: "idle",
+  rankingError: null,
+  fetchRanking: async (limit) => {
+    if (get().rankingStatus === "loading") return;
+    set({ rankingStatus: "loading", rankingError: null });
+    try {
+      const ranking = await fetchKeywordRanking(limit);
+      set({ ranking, rankingStatus: "success" });
+    } catch (e) {
+      set({ rankingStatus: "error", rankingError: e instanceof Error ? e.message : "取得に失敗しました" });
+    }
+  },
+}));

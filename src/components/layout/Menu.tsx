@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { XStack, YStack } from "tamagui";
+import { XStack, YStack, Text } from "tamagui";
 import { useMenuStore } from "@/lib/stores/menu-store";
 import { MenuToggleButton } from "./MenuToggleButton";
 import styles from "./Menu.module.css";
@@ -11,12 +13,23 @@ import { HierarchicalMenu } from "@/components/parts/menu/HierarchicalMenu"
 export function Menu() {
   const isOpen = useMenuStore((state) => state.isOpen);
   const open = useMenuStore((state) => state.open);
+  const close = useMenuStore((state) => state.close);
   const [instant, setInstant] = useState(true);
+  const pathname = usePathname();
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setInstant(false));
     return () => cancelAnimationFrame(id);
   }, [open]);
+
+  // ページ遷移時にメニューを閉じる。HierarchicalMenu内のリンクには個別にonPress={close}が
+  // 付いているが、上のHOMEリンクや、メニュー外のリンクをクリックした場合はカバーされない
+  // ため、pathnameの変化を監視して一元的に閉じる(Menuはページ間で再マウントされない
+  // AppShell直下の常駐コンポーネントのため、この監視が機能する)。
+  useEffect(() => {
+    close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   return (
     <YStack
@@ -33,6 +46,11 @@ export function Menu() {
       <XStack justifyContent="flex-end">
         <MenuToggleButton />
       </XStack>
+      <Text>
+        <Link href="/">
+          HOME
+        </Link>
+      </Text>
       <HierarchicalMenu/>
     </YStack>
   );

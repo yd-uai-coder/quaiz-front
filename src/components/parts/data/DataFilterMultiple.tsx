@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { XStack } from "tamagui";
+import { YStack,XStack } from "tamagui";
 
 // フィールド定義を「書く」時に使う型安全な形。Vはフィールドごとに文字列/配列/真偽値など
 // 異なりうる。
@@ -63,19 +63,20 @@ export type DataFilterMultipleProps<T> = {
 // 即座に伝播する(即時適用)。
 export function DataFilterMultiple<T>({ fields, value, onChange }: DataFilterMultipleProps<T>) {
   return (
-    <XStack gap="$2" flexWrap="wrap" alignItems="flex-start" marginHorizontal="auto">
+    <XStack gap="$2" flexWrap="wrap">
       {fields.map((field) => (
-        <XStack
+        <YStack
           key={field.id}
           flexBasis="100%"
           $md={{
-            flexBasis: "calc(35% - 8px)",
+            paddingHorizontal:"16px",
+            flexBasis: "calc(50% - 8px)",
           }}
           >
           {field.render(value[field.id] ?? field.initialValue, (next) =>
             onChange({ ...value, [field.id]: next }),
           )}
-        </XStack>
+        </YStack>
       ))}
     </XStack>
   );

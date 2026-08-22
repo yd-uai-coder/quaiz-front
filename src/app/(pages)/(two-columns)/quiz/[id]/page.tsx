@@ -1,44 +1,33 @@
 "use client";
 
-import { Card } from "tamagui";
+import { useParams } from "next/navigation";
+import { Card, Text } from "tamagui";
 import { StyledHeader } from "@/components/parts/styled/StyledHeader";
 import { QuizCard } from "@/components/parts/quiz/QuizCard";
+import { useQuiz } from "@/lib/hooks/useQuiz";
+import { useShuffle } from "@/lib/hooks/useShuffle";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
+export default function QuizPage() {
+  const { id } = useParams<{ id: string }>();
+  const { quiz, status, error } = useQuiz(id);
 
-export default function QuizPage({ params }: Props) {
-  const question ="問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。問題文が入ります。サンプルテキスト。ここに問題文がはいります。問題文が入ります。"
-  const options = [
-    {
-      option:"選択肢1の回答",
-      is_correct:false
-    },
-    {
-      option:"選択肢2の回答",
-      is_correct:true
-    },
-    {
-      option:"選択肢3の回答",
-      is_correct:false
-    },
-    {
-      option:"選択肢4の回答",
-      is_correct:false
-    }
-  ]
+  const options = quiz?.options ?? [];
+  const { items: shuffledOptions } = useShuffle(options);
 
   return (
     <Card
-      padding="$6"
+      padding="$2"
+      $md={{padding:"$6"}}
       gap="$6"
       backgroundColor="white">
       <StyledHeader label="クイズ" />
-      <QuizCard
-        question={question}
-        options={options}
-      />
+      {status === "loading" || status === "idle" ? (
+        <Text>読み込み中...</Text>
+      ) : status === "error" ? (
+        <Text color="$red9">{error}</Text>
+      ) : quiz ? (
+        <QuizCard quizId={quiz.id} question={quiz.question} commentary={quiz.commentary} options={shuffledOptions} />
+      ) : null}
     </Card>
   );
 }

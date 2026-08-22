@@ -1,0 +1,15 @@
+"use client";
+
+import { useEffect } from "react";
+import { useQuizStore } from "@/lib/stores/quiz-store";
+
+export function useMyQuizzes(limit?: number) {
+  const { myQuizzes, myQuizzesStatus, myQuizzesError, fetchMyQuizzes } = useQuizStore();
+
+  useEffect(() => {
+    fetchMyQuizzes(limit);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [limit]);
+
+  return { quizzes: myQuizzes, status: myQuizzesStatus, error: myQuizzesError };
+}

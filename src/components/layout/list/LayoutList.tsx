@@ -12,7 +12,7 @@ export type LayoutListItemConfig<T> = {
   iconAfter?: (row: T) => ListItemExtraProps["icon"];
 };
 
-export type LayoutListProps<T extends Record<string, ReactNode>> = {
+export type LayoutListProps<T> = {
   data: T[];
   itemConfig: LayoutListItemConfig<T>;
   /** 空配列時に表示するプレースホルダー(既定"-") */
@@ -27,6 +27,15 @@ export type LayoutListProps<T extends Record<string, ReactNode>> = {
   backgroundColor?: string;
   /** 指定時、各行の右端にこの関数の戻り値(メニューボタン等)を配置する */
   rowMenu?: (row: T, index: number) => ReactNode;
+  /**
+   * 行のReact keyを算出する関数。既定はindex(現状維持・後方互換)。
+   * dataから行が削除される可能性がある(例: 削除機能付きの一覧)呼び出し元は、
+   * 安定した識別子(例: row.id)を返すよう必ず指定すること。indexのままだと、
+   * 削除後にReactが「該当行が消えた」ではなく「該当indexの中身が変わった」と
+   * 誤認識し、その行が持つダイアログ等のコンポーネントが正しくアンマウントされない
+   * (モーダルの後片付けが行われずページ全体の操作が効かなくなる等の不具合の原因になる)。
+   */
+  getRowKey?: (row: T, index: number) => string | number;
 };
 
 // tamaguiのListItemはtitle/subTitleに文字列を渡すと内部で自動的にellipsis(1行省略)表示に
@@ -46,7 +55,7 @@ function wrapListText(value: ReactNode, variant: "title" | "subTitle") {
   );
 }
 
-function LayoutListImpl<T extends Record<string, ReactNode>>({
+function LayoutListImpl<T>({
   data,
   itemConfig,
   emptyPlaceholder = "-",
@@ -55,10 +64,12 @@ function LayoutListImpl<T extends Record<string, ReactNode>>({
   maxWidth,
   backgroundColor = "white",
   rowMenu,
+  getRowKey,
 }: LayoutListProps<T>) {
   const items =
     data.length > 0 ? (
       data.map((row, index) => {
+        const key = getRowKey ? getRowKey(row, index) : index;
         const rowBackgroundColor = index % 2 === 0 ? backgroundColor : "$green1";
         const listItem = (
           <ListItem
@@ -77,7 +88,7 @@ function LayoutListImpl<T extends Record<string, ReactNode>>({
           />
         );
 
-        if (!rowMenu) return <Fragment key={index}>{listItem}</Fragment>;
+        if (!rowMenu) return <Fragment key={key}>{listItem}</Fragment>;
 
         // rowMenuはListItemの兄弟要素として右端に配置する(iconAfterは使わない)。
         // ListItemのicon/iconAfterはgetIcon()経由でsize/colorを強制注入するアイコン専用の
@@ -86,7 +97,7 @@ function LayoutListImpl<T extends Record<string, ReactNode>>({
         // onItemClick(行クリック)とメニューボタンのクリックが完全に分離される。
         return (
           <XStack
-            key={index}
+            key={key}
             alignItems="center"
             borderBottomWidth={index === data.length - 1 ? 0 : 1}
             borderColor="$borderColor"

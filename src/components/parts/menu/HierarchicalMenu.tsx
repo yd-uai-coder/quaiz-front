@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Accordion, Square, Text, YStack } from "tamagui";
 import { useMenuStore } from "@/lib/stores/menu-store";
 import { MENU_TREE } from "@/lib/menu-tree";
+import { GuardedLink } from "@/components/parts/auth/GuardedLink";
+import { UserMenuGroup } from "@/components/parts/menu/UserMenuGroup";
 import styles from "@/components/layout/Menu.module.css";
 
 export function HierarchicalMenu() {
@@ -50,13 +51,17 @@ export function HierarchicalMenu() {
           <Accordion.HeightAnimator transition="300ms">
             <Accordion.Content transition="150ms" exitStyle={{ opacity: 0 }} paddingHorizontal={0}>
               <YStack gap="$2" paddingLeft="$3" paddingTop="$1" paddingBottom="$2">
-                {group.children.map((item) => (
-                  <Text key={item.href} fontSize="$4" color="$color11" onPress={close}>
-                    <Link href={item.href} className={styles.navLink}>
-                      {item.label}
-                    </Link>
-                  </Text>
-                ))}
+                {group.label === "User" ? (
+                  <UserMenuGroup />
+                ) : (
+                  group.children.map((item) => (
+                    <Text key={item.href} fontSize="$4" color="$color11" onPress={close}>
+                      <GuardedLink href={item.href} className={styles.navLink}>
+                        {item.label}
+                      </GuardedLink>
+                    </Text>
+                  ))
+                )}
               </YStack>
             </Accordion.Content>
           </Accordion.HeightAnimator>

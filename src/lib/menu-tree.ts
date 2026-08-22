@@ -7,48 +7,18 @@ export type MenuGroup = { label: string; children: MenuLeaf[] };
 // 補っている(該当ページ自体は変更していない)。HierarchicalMenu(サイドメニュー)・
 // トップページ(リンクカード)・404ページ(リンクカラム)の3箇所から参照される共有データ。
 export const MENU_TREE: MenuGroup[] = [
-  {
-    label: "Data",
+    {
+    label: "Quiz",
     children: [
-      { label: "チャート", href: "/data/chart" },
-      { label: "データ絞り込み・並び替え", href: "/data/data-filter-sort" },
+      { label: "クイズをつくる", href: "/quiz/generate" },
+      { label: "クイズをさがす", href: "/quiz" },
     ],
   },
-  {
-    label: "Form Parts",
+    {
+    label: "User",
     children: [
-      { label: "カレンダー", href: "/form-parts/calendar" },
-      { label: "インライン編集フィールド", href: "/form-parts/editable-text" },
-      { label: "入力サジェスト", href: "/form-parts/suggest" },
-      { label: "トークン入力", href: "/form-parts/token-input" },
-      { label: "入力チェック", href: "/form-parts/validations" },
+      { label: "ログイン", href: "/login" },
+      { label: "ユーザー登録", href: "/register" },
     ],
-  },
-  {
-    label: "Gallery",
-    children: [
-      { label: "カルーセル(スライダー)", href: "/gallery/carousel" },
-      { label: "ギャラリー", href: "/gallery/gallery" },
-    ],
-  },
-  {
-    label: "Layout",
-    children: [
-      { label: "アコーディオン", href: "/layout/accordion" },
-      { label: "カラムレイアウト", href: "/layout/columns" },
-      { label: "フォームレイアウト", href: "/layout/form" },
-      { label: "グリッドレイアウト", href: "/layout/grid" },
-      { label: "ファーストビュー", href: "/layout/hero" },
-      { label: "テーブルレイアウト", href: "/layout/table" },
-      { label: "タブレイアウト", href: "/layout/tabs" },
-    ],
-  },
-  {
-    label: "Others",
-    children: [
-      { label: "カウント", href: "/others/count" },
-      { label: "サイズ・カラーサンプル", href: "/others/size-color-sample" },
-      { label: "シャッフル", href: "/others/shuffle" }
-    ],
-  },
+  }
 ];
