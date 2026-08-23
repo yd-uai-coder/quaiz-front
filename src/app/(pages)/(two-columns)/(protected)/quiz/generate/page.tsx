@@ -3,12 +3,13 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Card, Text, YStack } from "tamagui";
-import SelectGroupWithLabel from "@/components/parts/form/SelectGroupWithLabel";
-import { StyledHeader } from "@/components/parts/styled/StyledHeader";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
-import { QuizCard } from "@/components/parts/quiz/QuizCard";
-import { QuizGenerateSuggest } from "@/components/parts/quiz/QuizGenerateSuggest";
+import { Text, YStack } from "tamagui";
+import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { QuizCard } from "@/components/quiz/quiz/QuizCard";
+import { QuizGenerateSuggest } from "@/components/quiz/quiz/QuizGenerateSuggest";
 import { useCategories } from "@/lib/hooks/useCategories";
 import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
 import { useKeywords } from "@/lib/hooks/useKeywords";
@@ -37,6 +38,7 @@ export default function QuizGeneratePage() {
     defaultValues: { categoryId: "", difficultyLevelId: "", keywords: [] },
   });
 
+  // 選択したカテゴリー等でクイズを生成する
   async function onGenerate(values: GenerateFormValues) {
     await generateQuiz({
       category_id: values.categoryId,
@@ -46,11 +48,10 @@ export default function QuizGeneratePage() {
   }
 
   return (
-    <Card
+    <StyledCard
       padding="$2"
       $md={{padding:"$6"}}
-      gap="$6"
-      backgroundColor="white">
+      gap="$6">
       <StyledHeader label="クイズをつくる" />
       <YStack alignItems="flex-start" gap="$4">
         <Controller
@@ -94,10 +95,12 @@ export default function QuizGeneratePage() {
           )}
         />
       </YStack>
+      {/* 生成エラー時のみメッセージ表示 */}
       {generateStatus === "error" ? <Text color="$red9">{generateError}</Text> : null}
       <StyledButton disabled={generateStatus === "loading"} onPress={handleSubmit(onGenerate)}>
         {generateStatus === "loading" ? "生成中..." : "クイズを生成する"}
       </StyledButton>
+      {/* 生成成功時のみ結果カードを表示 */}
       {generateStatus === "success" && generated && (
         <QuizCard
           quizId={generated.id}
@@ -107,6 +110,6 @@ export default function QuizGeneratePage() {
           difficultyLevelName={generated.difficulty_level.name}
         />
       )}
-    </Card>
+    </StyledCard>
   );
 }

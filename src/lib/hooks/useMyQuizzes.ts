@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 
+// 自分が作成したクイズ一覧を取得する
 export function useMyQuizzes(limit?: number) {
   const { myQuizzes, myQuizzesStatus, myQuizzesError, fetchMyQuizzes } = useQuizStore();
 

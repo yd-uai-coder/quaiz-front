@@ -1,12 +1,12 @@
 "use client";
 
 import { H1, H2, H3, H4, Paragraph, Theme, YStack,Group } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Hero } from "@/components/parts/hero/Hero";
-import type { HeroOverlayColor } from "@/components/parts/hero/Hero";
-import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
-import InputPassword from "@/components/parts/form/input/InputPassword";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Hero } from "@/components/ui/organisms/Hero";
+import type { HeroOverlayColor } from "@/components/ui/organisms/Hero";
+import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
+import InputPassword from "@/components/ui/molecules/InputPassword";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
 
 const SAMPLE_IMAGE = "https://dummyimage.com/1800x600/b3e687/ffffff&text=sample_img";
 

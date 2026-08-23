@@ -1,16 +1,16 @@
 "use client";
 
 import { YStack } from "tamagui";
-import SelectGroupWithLabel from "@/components/parts/form/SelectGroupWithLabel";
-import { CheckboxWithLabel } from "@/components/parts/form/CheckboxWithLabel";
-import { InputSuggest } from "@/components/parts/form/input/InputSuggest";
-import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
-import TokenInput from "@/components/parts/form/TokenInput";
+import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
+import { CheckboxWithLabel } from "@/components/ui/molecules/CheckboxWithLabel";
+import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
+import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
+import TokenInput from "@/components/ui/organisms/TokenInput";
 import {
   defineDataFilterMultipleField,
   type DataFilterMultipleFieldConfig,
-} from "@/components/parts/data/DataFilterMultiple";
-import type { QuizRow } from "@/components/parts/quiz/QuizListItemsConfig";
+} from "@/components/ui/organisms/DataFilterMultiple";
+import type { QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { useCategories } from "@/lib/hooks/useCategories";
 import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
 import { useKeywords } from "@/lib/hooks/useKeywords";
@@ -27,9 +27,7 @@ const DIFFICULTY_ALL = "all";
 // 桁を1つ以上余裕を持たせて確実に上回るようにしている。
 const ABOVE_SHEET_ZINDEX = 1_000_000;
 
-// フィールド定義自体(QUIZ_FILTER_FIELDS)はモジュールスコープの定数のためhookを直接
-// 呼べない。renderが返すJSX要素として小さなコンポーネントを介することでフックの
-// ルールを満たしつつ、カテゴリ一覧を実データ(useCategories)から取得する。
+// カテゴリー一覧を取得し絞り込み用Selectを表示する
 function CategoryFilterSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const { categories } = useCategories();
   return (
@@ -46,13 +44,13 @@ function CategoryFilterSelect({ value, onChange }: { value: string; onChange: (v
 
 const categoryField = defineDataFilterMultipleField<QuizRow, string>({
   id: "category",
-  label: "カテゴリ",
+  label: "カテゴリー",
   initialValue: CATEGORY_ALL,
   match: (row, value) => value === CATEGORY_ALL || row.category.id === value,
   render: (value, onChange) => <CategoryFilterSelect value={value} onChange={onChange} />,
 });
 
-// カテゴリと同じ理由でラッパーコンポーネントを介してuseDifficultyLevelsを呼ぶ。
+// むずかしさ一覧を取得し絞り込み用Selectを表示する
 function DifficultyFilterSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const { difficultyLevels } = useDifficultyLevels();
   return (
@@ -112,10 +110,7 @@ const incorrectField = defineDataFilterMultipleField<QuizRow, boolean>({
 const KEYWORDS_MAX_COUNT = 3;
 const KEYWORD_MAX_LENGTH = 10;
 
-// カテゴリと同じ理由でラッパーコンポーネントを介してuseKeywordsを呼ぶ。TokenInput
-// (value/onChangeで制御、maxTokensで上限指定)にInputSuggestをそのままネストして使う
-// (InputSuggestがvalue/onChangeTextを中継できるよう改良済みのため、TokenInput側は
-// 何も特別扱いしていない)。
+// キーワード一覧を取得し絞り込み用トークン入力を表示する
 function KeywordsFilterInput({
   value,
   onChange,

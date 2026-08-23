@@ -5,11 +5,12 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Card, Text, YStack } from "tamagui";
-import { StyledHeader } from "@/components/parts/styled/StyledHeader";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
-import InputEmail from "@/components/parts/form/input/InputEmail";
-import InputPassword from "@/components/parts/form/input/InputPassword";
+import { Text, YStack } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import InputEmail from "@/components/ui/molecules/InputEmail";
+import InputPassword from "@/components/ui/molecules/InputPassword";
 import { applyRules, requiredText, validEmail } from "@/lib/schemas/validation-rules";
 import { useAuthStore } from "@/lib/stores/auth-store";
 
@@ -48,15 +49,14 @@ function LoginPageContent() {
   }
 
   return (
-    <Card
+    <StyledCard
       marginTop="$4"
       width="100%"
       maxWidth={720}
       marginHorizontal="auto"
       padding="$4"
       gap="$2"
-      $md={{padding:"$6",gap:"$6"}}
-      backgroundColor="white">
+      $md={{padding:"$6",gap:"$6"}}>
       <StyledHeader label="ログイン" />
       <YStack gap="$3">
         <Controller
@@ -90,6 +90,6 @@ function LoginPageContent() {
       <StyledButton disabled={authStatus === "loading"} onPress={handleSubmit(onLogin)}>
         ログイン
       </StyledButton>
-    </Card>
+    </StyledCard>
   );
 }

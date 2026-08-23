@@ -22,31 +22,36 @@ export const createTimerStore = () =>
   remainingSeconds: 0,
   isRunning: false,
 
-  // 作業時間を設定
+  // 開始秒数と残り秒数を設定する
   setStartSeconds: (value) =>
     set({
       startSeconds: value,
       remainingSeconds: value,
     }),
 
+  // タイマーを開始する
   start: () =>
     set({
       isRunning: true,
     }),
 
+  // タイマーを一時停止する
   pause: () =>
     set({
       isRunning: false,
     }),
 
+  // 残り時間を開始秒数に戻し停止する
   reset: () =>
     set((state) => ({
       remainingSeconds: state.startSeconds,
       isRunning: false,
     })),
 
+  // 残り秒数を1減らす
   tick: () =>
     set((state) => {
+      // 停止中または残り0なら何もしない
       if (!state.isRunning || state.remainingSeconds <= 0) {
         return state;
       }

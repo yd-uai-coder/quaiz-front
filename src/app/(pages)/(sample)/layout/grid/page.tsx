@@ -1,8 +1,9 @@
 "use client";
 
-import { Card, H3, Text, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { LayoutGrid } from "@/components/layout/grid/LayoutGrid";
+import { H3, Text, YStack } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { LayoutGrid } from "@/components/ui/organisms/LayoutGrid";
 
 // LayoutGridが提供するアスペクト比ラッパーいっぱいに広がるよう、Cardにwidth/height100%を指定している。
 // コンポーネント(<GridCells />)として呼ぶのではなく配列を返すプレーンな関数にしている点に注意:
@@ -12,8 +13,10 @@ import { LayoutGrid } from "@/components/layout/grid/LayoutGrid";
 // (SLIDE_THEMES.map(...))と同じパターンにする必要がある。
 function gridCells(count: number) {
   return Array.from({ length: count }, (_, index) => (
-    <Card
+    <StyledCard
       key={index}
+      padding={0}
+      gap={0}
       theme={index % 2 === 0 ? "green" : "blue"}
       backgroundColor="$color4"
       borderWidth={1}
@@ -30,7 +33,7 @@ function gridCells(count: number) {
       <Text fontSize="$7" fontWeight="700" color="$color11">
         {index + 1}
       </Text>
-    </Card>
+    </StyledCard>
   ));
 }
 

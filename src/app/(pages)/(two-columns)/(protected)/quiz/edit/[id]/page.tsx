@@ -6,10 +6,12 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToastController } from "@tamagui/toast";
 import { z } from "zod";
-import { H2, YStack, XStack, Card, Paragraph, Input, RadioGroup, Text } from "tamagui";
-import { StyledHeader } from "@/components/parts/styled/StyledHeader";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
-import { RadioGroupItem } from "@/components/parts/form/radio/RadioGroupItem";
+import { H2, YStack, XStack, Paragraph, RadioGroup, Text } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledInput } from "@/components/ui/atoms/StyledInput";
+import { RadioGroupItem } from "@/components/ui/atoms/RadioGroupItem";
 import { applyRules, requiredText, requiredSelection } from "@/lib/schemas/validation-rules";
 import { useQuiz } from "@/lib/hooks/useQuiz";
 import { useQuizStore } from "@/lib/stores/quiz-store";
@@ -26,7 +28,9 @@ const quizEditSchema = z.object({
 
 type QuizEditFormValues = z.infer<typeof quizEditSchema>;
 
+// バリデーションエラーメッセージを1行で表示する
 function FieldError({ message }: { message?: string }) {
+  // メッセージが無ければ何も表示しない
   if (!message) return null;
   return (
     <Text color="$red9" fontSize="$2">
@@ -53,7 +57,9 @@ export default function QuizEditPage() {
   });
 
   useEffect(() => {
+    // クイズ未取得なら初期化しない
     if (!quiz) return;
+    // 取得したクイズの内容でフォームを初期化
     reset({
       answer1: quiz.options[0]?.content ?? "",
       answer2: quiz.options[1]?.content ?? "",
@@ -63,7 +69,9 @@ export default function QuizEditPage() {
     });
   }, [quiz, reset]);
 
+  // フォーム入力内容でクイズの選択肢を更新保存する
   async function onSave(values: QuizEditFormValues) {
+    // クイズ未取得なら保存しない
     if (!quiz) return;
     const success = await updateQuiz(id, {
       options: [
@@ -73,18 +81,19 @@ export default function QuizEditPage() {
         { id: quiz.options[3]?.id, content: values.answer4, is_correct: values.correctAnswer === "4" },
       ],
     });
+    // 保存成功時のみ完了トーストを表示
     if (success) {
       showToast("更新が完了しました", { duration: 2000 });
     }
   }
 
   return (
-    <Card
+    <StyledCard
       padding="$2"
       $md={{padding:"$6"}}
-      gap="$6"
-      backgroundColor="white">
+      gap="$6">
       <StyledHeader label="クイズ編集" />
+      {/* 読み込み中/エラー/編集フォームを状態で切替 */}
       {status === "loading" || status === "idle" ? (
         <Text>読み込み中...</Text>
       ) : status === "error" ? (
@@ -121,7 +130,7 @@ export default function QuizEditPage() {
                               <XStack width={ANSWER_RADIO_COLUMN_WIDTH} justifyContent="center">
                                 <RadioGroupItem value="1" id="quiz-answer-1" />
                               </XStack>
-                              <Input flex={1} value={field.value} onChangeText={field.onChange} />
+                              <StyledInput flex={1} value={field.value} onChangeText={field.onChange} />
                             </XStack>
                             <FieldError message={fieldState.error?.message} />
                           </YStack>
@@ -136,7 +145,7 @@ export default function QuizEditPage() {
                               <XStack width={ANSWER_RADIO_COLUMN_WIDTH} justifyContent="center">
                                 <RadioGroupItem value="2" id="quiz-answer-2" />
                               </XStack>
-                              <Input flex={1} value={field.value} onChangeText={field.onChange} />
+                              <StyledInput flex={1} value={field.value} onChangeText={field.onChange} />
                             </XStack>
                             <FieldError message={fieldState.error?.message} />
                           </YStack>
@@ -151,7 +160,7 @@ export default function QuizEditPage() {
                               <XStack width={ANSWER_RADIO_COLUMN_WIDTH} justifyContent="center">
                                 <RadioGroupItem value="3" id="quiz-answer-3" />
                               </XStack>
-                              <Input flex={1} value={field.value} onChangeText={field.onChange} />
+                              <StyledInput flex={1} value={field.value} onChangeText={field.onChange} />
                             </XStack>
                             <FieldError message={fieldState.error?.message} />
                           </YStack>
@@ -166,7 +175,7 @@ export default function QuizEditPage() {
                               <XStack width={ANSWER_RADIO_COLUMN_WIDTH} justifyContent="center">
                                 <RadioGroupItem value="4" id="quiz-answer-4" />
                               </XStack>
-                              <Input flex={1} value={field.value} onChangeText={field.onChange} />
+                              <StyledInput flex={1} value={field.value} onChangeText={field.onChange} />
                             </XStack>
                             <FieldError message={fieldState.error?.message} />
                           </YStack>
@@ -179,12 +188,13 @@ export default function QuizEditPage() {
               )}
             />
           </YStack>
+          {/* 更新エラー時のみメッセージ表示 */}
           {updateStatus === "error" ? <Text color="$red9">{updateError}</Text> : null}
           <StyledButton disabled={updateStatus === "loading"} onPress={handleSubmit(onSave)}>
             {updateStatus === "loading" ? "更新中..." : "保存する"}
           </StyledButton>
         </>
       ) : null}
-    </Card>
+    </StyledCard>
   );
 }

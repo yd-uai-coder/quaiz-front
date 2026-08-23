@@ -1,5 +1,5 @@
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { ApiSampleViewer } from "@/components/parts/api/ApiSampleViewer";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { ApiSampleViewer } from "@/components/ui/organisms/ApiSampleViewer";
 
 export default function ApiSamplePage() {
   return (

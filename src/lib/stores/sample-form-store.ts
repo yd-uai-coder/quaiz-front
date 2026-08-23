@@ -11,8 +11,6 @@ type SampleFormStore = {
 
 export const useSampleFormStore = create<SampleFormStore>((set) => ({
   submission: null,
-  // このストアはコンポーネントのライフサイクルを超えて値を保持し、
-  // 別のコンポーネントからも購読され得るため、平文パスワードは保持しない
-  // (sampleFormSubmissionSchemaのtransformで文字数のみに変換してから保存する)。
+  // 送信内容を検証・変換して保存する
   setSubmission: (values) => set({ submission: sampleFormSubmissionSchema.parse(values) }),
 }));

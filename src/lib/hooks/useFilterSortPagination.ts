@@ -10,11 +10,7 @@ export type UseFilterSortPaginationOptions<T, FilterValue, SortValue> = {
   pageSize: number;
 };
 
-/**
- * 生データにフィルタ→ソートを適用した結果をページ単位に切り出す。フィルタ/ソートの値は
- * 呼び出し側が所有し、変更時は resetPage() を呼んでページを1に戻す(状態が変わっていない
- * 再レンダリングでは processedData/items の参照が安定するようメモ化している)。
- */
+// データへフィルタ・ソート・ページングを適用して結果を返す
 export function useFilterSortPagination<T, FilterValue, SortValue>(
   data: T[],
   { filterValue, sortValue, applyFilter, applySort, pageSize }: UseFilterSortPaginationOptions<
@@ -39,6 +35,7 @@ export function useFilterSortPagination<T, FilterValue, SortValue>(
     [processedData, currentPage, pageSize]
   );
 
+  // ページを1ページ目に戻す
   function resetPage() {
     setPage(1);
   }

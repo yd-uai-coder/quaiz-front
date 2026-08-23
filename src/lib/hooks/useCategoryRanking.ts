@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useCategoryStore } from "@/lib/stores/category-store";
 
+// 人気カテゴリーランキングを取得する
 export function useCategoryRanking(limit?: number) {
   const { ranking, rankingStatus, rankingError, fetchRanking } = useCategoryStore();
 

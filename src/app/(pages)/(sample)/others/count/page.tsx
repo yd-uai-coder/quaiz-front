@@ -1,10 +1,10 @@
 "use client";
 
 import { YStack,Separator,H2 } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Counter } from "@/components//parts/counter/Counter";
-import { Timer } from "@/components/parts/timer/Timer";
-import { TimerPomodoro } from "@/components/parts/timer/TimerPomodoro";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Counter } from "@/components/ui/organisms/Counter";
+import { Timer } from "@/components/ui/organisms/Timer";
+import { TimerPomodoro } from "@/components/ui/organisms/TimerPomodoro";
 
 export default function CounterPage() {
   return (

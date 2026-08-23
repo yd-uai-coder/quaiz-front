@@ -2,23 +2,24 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Card, Text } from "tamagui";
-import SelectGroupWithLabel from "@/components/parts/form/SelectGroupWithLabel";
-import { LayoutList } from "@/components/layout/list/LayoutList";
+import { Text } from "tamagui";
+import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
+import { LayoutList } from "@/components/ui/organisms/LayoutList";
 import {
   DataFilterMultiple,
   applyDataFilterMultiple,
   type DataFilterMultipleValue,
-} from "@/components/parts/data/DataFilterMultiple";
-import { DataPagination } from "@/components/parts/data/DataPagination";
+} from "@/components/ui/organisms/DataFilterMultiple";
+import { DataPagination } from "@/components/ui/molecules/DataPagination";
 import { useFilterSortPagination } from "@/lib/hooks/useFilterSortPagination";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useQuizStore } from "@/lib/stores/quiz-store";
-import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/parts/quiz/QuizListItemsConfig";
+import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { QUIZ_FILTER_FIELDS } from "./quizFilterFields";
-import { StyledHeader } from "@/components/parts/styled/StyledHeader";
-import { ButtonWithSheet } from "@/components/parts/sheet/ButtonWithSheet";
-import { QuizRowMenu } from "@/components/parts/quiz/QuizRowMenu";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { ButtonWithSheet } from "@/components/ui/molecules/ButtonWithSheet";
+import { QuizRowMenu } from "@/components/quiz/quiz/QuizRowMenu";
 
 type QuizSortValue = "newest" | "oldest";
 
@@ -27,18 +28,18 @@ const QUIZ_SORT_OPTIONS = [
   { value: "oldest", label: "古い順" },
 ];
 
+// クイズ一覧を作成日時の新しい順/古い順に並び替える
 function applyQuizSort(data: QuizRow[], value: QuizSortValue): QuizRow[] {
   const sorted = [...data].sort((a, b) => a.created_at.localeCompare(b.created_at));
   return value === "newest" ? sorted.reverse() : sorted;
 }
 
-// QUIZ_FILTER_FIELDSはモジュールスコープの定数なのでこの関数自体の参照も安定する
-// (useFilterSortPaginationのuseMemoの依存配列に渡すため、レンダーのたびに新しい
-// 関数を作らないようにしている)。
+// 絞り込みフィールドの条件でクイズ一覧を絞り込む
 function applyQuizFilter(data: QuizRow[], value: DataFilterMultipleValue): QuizRow[] {
   return applyDataFilterMultiple(data, QUIZ_FILTER_FIELDS, value);
 }
 
+// クイズ一覧の絞り込み・並び替え・ページングを管理する
 function QuizListPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -76,6 +77,7 @@ function QuizListPageContent() {
   // 未指定キーをfield.initialValueとして扱うため、削除=絞り込み無しに戻すことになる)。
   const searchParamsString = searchParams.toString();
   const [syncedSearchParamsString, setSyncedSearchParamsString] = useState(searchParamsString);
+  // URLの検索パラメータ変化を絞り込み値に反映
   if (searchParamsString !== syncedSearchParamsString) {
     setSyncedSearchParamsString(searchParamsString);
     const category = searchParams.get("category");
@@ -91,22 +93,24 @@ function QuizListPageContent() {
     resetPage();
   }
 
+  // 絞り込み値を更新しページを先頭に戻す
   function handleFilterChange(next: DataFilterMultipleValue) {
     setFilterValue(next);
     resetPage();
   }
 
+  // 並び替え値を更新しページを先頭に戻す
   function handleSortChange(next: string) {
     setSortValue(next as QuizSortValue);
     resetPage();
   }
 
   return (
-    <Card
+    <StyledCard
       padding="$2"
       $md={{padding:"$6"}}
       gap="$6"
-      backgroundColor="white">
+      >
       <StyledHeader label="クイズをえらぶ" />
       <ButtonWithSheet buttonLabel="絞り込み" title="絞り込み">
         <DataFilterMultiple fields={QUIZ_FILTER_FIELDS} value={filterValue} onChange={handleFilterChange} />
@@ -119,6 +123,7 @@ function QuizListPageContent() {
         value={sortValue}
         onValueChange={handleSortChange}
       />
+      {/* 読み込み中/エラー/一覧を状態で切替 */}
       {quizzesStatus === "loading" || quizzesStatus === "idle" ? (
         <Text>読み込み中...</Text>
       ) : quizzesStatus === "error" ? (
@@ -134,12 +139,13 @@ function QuizListPageContent() {
               <QuizRowMenu row={row} onDeleted={() => useQuizStore.getState().fetchList({ limit: 100 })} />
             )}
           />
+          {/* 2ページ以上ある場合のみページネーション表示 */}
           {pageCount > 1 && (
             <DataPagination page={page} pageCount={pageCount} totalCount={totalCount} onPageChange={setPage} />
           )}
         </>
       )}
-    </Card>
+    </StyledCard>
   );
 }
 

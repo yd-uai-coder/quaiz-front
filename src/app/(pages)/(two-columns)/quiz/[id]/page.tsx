@@ -1,9 +1,10 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { Card, Text } from "tamagui";
-import { StyledHeader } from "@/components/parts/styled/StyledHeader";
-import { QuizCard } from "@/components/parts/quiz/QuizCard";
+import { Text } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { QuizCard } from "@/components/quiz/quiz/QuizCard";
 import { useQuiz } from "@/lib/hooks/useQuiz";
 import { useShuffle } from "@/lib/hooks/useShuffle";
 
@@ -15,12 +16,12 @@ export default function QuizPage() {
   const { items: shuffledOptions } = useShuffle(options);
 
   return (
-    <Card
+    <StyledCard
       padding="$2"
       $md={{padding:"$6"}}
-      gap="$6"
-      backgroundColor="white">
+      gap="$6">
       <StyledHeader label="クイズ" />
+      {/* 読み込み中/エラー/クイズ本体を状態で切替 */}
       {status === "loading" || status === "idle" ? (
         <Text>読み込み中...</Text>
       ) : status === "error" ? (
@@ -28,6 +29,6 @@ export default function QuizPage() {
       ) : quiz ? (
         <QuizCard quizId={quiz.id} question={quiz.question} commentary={quiz.commentary} options={shuffledOptions} />
       ) : null}
-    </Card>
+    </StyledCard>
   );
 }

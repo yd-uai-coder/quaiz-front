@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 
+// 新着クイズ一覧を取得する
 export function useLatestQuizzes(limit?: number) {
   const { latestQuizzes, latestQuizzesStatus, latestQuizzesError, fetchLatestQuizzes } = useQuizStore();
 

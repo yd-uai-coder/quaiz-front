@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { H3, Text, XStack, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Column } from "@/components/parts/column/Column";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Column } from "@/components/ui/molecules/Column";
 import {
   LayoutCarousel,
   LayoutCarouselSlide,
   type LayoutCarouselSlideSize,
-} from "@/components/layout/carousel/LayoutCarousel";
-import SelectGroupWithLabel from "@/components/parts/form/SelectGroupWithLabel";
+} from "@/components/ui/organisms/LayoutCarousel";
+import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
 
 const SLIDE_THEMES = ["green", "blue", "accent", "green"] as const;
 

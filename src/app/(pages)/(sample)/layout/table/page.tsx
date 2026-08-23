@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { XStack, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { LayoutTable } from "@/components/layout/table/LayoutTable";
-import type { LayoutTableColumn } from "@/components/layout/table/LayoutTable";
-import InputNumber from "@/components/parts/form/input/InputNumber";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { LayoutTable } from "@/components/ui/organisms/LayoutTable";
+import type { LayoutTableColumn } from "@/components/ui/organisms/LayoutTable";
+import InputNumber from "@/components/ui/molecules/InputNumber";
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 10;

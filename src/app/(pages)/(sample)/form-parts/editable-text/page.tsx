@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { H3, Input, TextArea, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { EditableTextField } from "@/components/parts/form/input/EditableTextField";
+import { H3, YStack } from "tamagui";
+import { StyledInput } from "@/components/ui/atoms/StyledInput";
+import { StyledTextArea } from "@/components/ui/atoms/StyledTextArea";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { EditableTextField } from "@/components/ui/organisms/EditableTextField";
 
 export default function EditableTextPage() {
   const [singleLineValue, setSingleLineValue] = useState("クリックして編集できます");
@@ -21,14 +23,14 @@ export default function EditableTextPage() {
       <YStack gap="$3">
         <H3>1行(改行不可)</H3>
         <EditableTextField value={singleLineValue} onValueChange={setSingleLineValue}>
-          <Input width={320} />
+          <StyledInput width={320} />
         </EditableTextField>
       </YStack>
 
       <YStack gap="$3">
         <H3>複数行(Enterで改行可能)</H3>
         <EditableTextField value={multiLineValue} onValueChange={setMultiLineValue}>
-          <TextArea width={320} />
+          <StyledTextArea width={320} />
         </EditableTextField>
       </YStack>
     </YStack>

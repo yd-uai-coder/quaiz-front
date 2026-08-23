@@ -2,20 +2,20 @@
 
 import { useState } from "react";
 import { H3, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { LayoutTabs } from "@/components/layout/tabs/LayoutTabs";
-import CharacterTypeRules from "@/components/parts/form/validation/CharacterTypeRules";
-import CheckboxRules from "@/components/parts/form/validation/CheckboxRules";
-import CrossFieldRules from "@/components/parts/form/validation/CrossFieldRules";
-import DateRules from "@/components/parts/form/validation/DateRules";
-import EmailRules from "@/components/parts/form/validation/EmailRules";
-import LengthRules from "@/components/parts/form/validation/LengthRules";
-import NumberRules from "@/components/parts/form/validation/NumberRules";
-import PasswordRules from "@/components/parts/form/validation/PasswordRules";
-import PhoneRules from "@/components/parts/form/validation/PhoneRules";
-import PostalCodeRules from "@/components/parts/form/validation/PostalCodeRules";
-import RequiredRules from "@/components/parts/form/validation/RequiredRules";
-import SelectRules from "@/components/parts/form/validation/SelectRules";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { LayoutTabs } from "@/components/ui/organisms/LayoutTabs";
+import CharacterTypeRules from "@/components/ui/organisms/validation/CharacterTypeRules";
+import CheckboxRules from "@/components/ui/organisms/validation/CheckboxRules";
+import CrossFieldRules from "@/components/ui/organisms/validation/CrossFieldRules";
+import DateRules from "@/components/ui/organisms/validation/DateRules";
+import EmailRules from "@/components/ui/organisms/validation/EmailRules";
+import LengthRules from "@/components/ui/organisms/validation/LengthRules";
+import NumberRules from "@/components/ui/organisms/validation/NumberRules";
+import PasswordRules from "@/components/ui/organisms/validation/PasswordRules";
+import PhoneRules from "@/components/ui/organisms/validation/PhoneRules";
+import PostalCodeRules from "@/components/ui/organisms/validation/PostalCodeRules";
+import RequiredRules from "@/components/ui/organisms/validation/RequiredRules";
+import SelectRules from "@/components/ui/organisms/validation/SelectRules";
 
 // 12カテゴリを1画面に縦積みすると長大になりすぎるため、LayoutTabsでカテゴリを切り替えられる
 // ようにしている。ただし12個を1つのTabsに詰め込むとタブ自体が使いにくくなるため、

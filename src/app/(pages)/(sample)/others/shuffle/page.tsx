@@ -1,9 +1,10 @@
 "use client";
 
-import { Card, H3, Text, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { LayoutGrid } from "@/components/layout/grid/LayoutGrid";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
+import { H3, Text, YStack } from "tamagui";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { LayoutGrid } from "@/components/ui/organisms/LayoutGrid";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
 import { useShuffle } from "@/lib/hooks/useShuffle";
 
 const SAMPLE_ITEMS = ["sample_1", "sample_2", "sample_3", "sample_4"];
@@ -13,8 +14,10 @@ const SAMPLE_ITEMS = ["sample_1", "sample_2", "sample_3", "sample_4"];
 // gridCellsと同じく、配列を返すプレーンな関数として呼び出しJSXのchildren位置に直接展開する。
 function itemCells(items: string[]) {
   return items.map((item) => (
-    <Card
+    <StyledCard
       key={item}
+      padding={0}
+      gap={0}
       theme="green"
       backgroundColor="$color4"
       borderWidth={1}
@@ -28,7 +31,7 @@ function itemCells(items: string[]) {
       <Text fontSize="$6" fontWeight="700" color="$color11">
         {item}
       </Text>
-    </Card>
+    </StyledCard>
   ));
 }
 

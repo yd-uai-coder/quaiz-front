@@ -1,8 +1,8 @@
 "use client";
 
 import { H3, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Gallery } from "@/components/parts/gallery/Gallery";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Gallery } from "@/components/ui/organisms/Gallery";
 
 const images = [
   { src: "https://dummyimage.com/400x400/b3e687/ffffff", alt: "商品画像1" },

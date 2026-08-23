@@ -13,7 +13,9 @@ export const useDifficultyLevelStore = create<DifficultyLevelStore>((set, get) =
   items: [],
   status: "idle",
   error: null,
+  // 難易度レベル一覧を取得する
   fetch: async () => {
+    // 取得中なら重複実行しない
     if (get().status === "loading") return;
     set({ status: "loading", error: null });
     try {

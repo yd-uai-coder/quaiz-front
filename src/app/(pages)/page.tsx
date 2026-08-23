@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { H1, H2,  Paragraph, Text, YStack,XStack } from "tamagui";
-import { Hero } from "@/components/parts/hero/Hero";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
-import { LayoutList } from "@/components/layout/list/LayoutList";
-import { ListCard } from "@/components/parts/card/ListCard";
-import { Column } from "@/components/parts/column/Column";
-import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/parts/quiz/QuizListItemsConfig";
+import { Hero } from "@/components/ui/organisms/Hero";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { LayoutList } from "@/components/ui/organisms/LayoutList";
+import { ListCard } from "@/components/ui/molecules/ListCard";
+import { Column } from "@/components/ui/molecules/Column";
+import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
 import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
-import { GuardedLink } from "@/components/parts/auth/GuardedLink";
+import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
 
 const HERO_IMAGE = "https://dummyimage.com/1200x800/b3e687/ffffff&text=Next.js_Tamagui";
 
@@ -49,14 +49,14 @@ function IntroduceContents() {
             </StyledButton>
           </GuardedLink>
         </YStack>
-          <XStack justifyContent="space-around" width={300}>
-            <Link href="/login">
-              <Text>ログイン</Text>
-            </Link>
-            <Link href="/register">
-              <Text>ユーザー登録</Text>
-            </Link>
-          </XStack>
+        <XStack marginTop="$4" justifyContent="space-around" width={300}>
+          <Link href="/login">
+            <Text color="$neutral11" fontSize="$6" fontWeight="bold">ログイン</Text>
+          </Link>
+          <Link href="/register">
+            <Text color="$neutral11" fontSize="$6" fontWeight="bold">ユーザー登録</Text>
+          </Link>
+        </XStack>
       </YStack>
   );
 }
@@ -79,7 +79,7 @@ export default function Home() {
         overlayOpacity={0.5}
         >
         <YStack gap="$3">
-          <H1 theme="blue" color="$color9">『QUAIz』とは</H1>
+          <H1 theme="blue" color="$headerFooterGradient">『QUAIz』とは</H1>
           <Paragraph color="$color11">
             カテゴリやキーワードを指定するだけで簡単にAIがクイズを生成してくれます。<br />
             ※クイズ生成機能の利用にはユーザー登録が必要です。
@@ -95,7 +95,6 @@ export default function Home() {
       </Hero>
 
       <YStack
-        backgroundColor="white"
         position="relative"
         width="100vw"
         padding="$4"
@@ -103,7 +102,7 @@ export default function Home() {
         marginRight="calc(-50vw + 50%)"
         gap="$4"
       >
-        <H2 textAlign="center" color="orange">新着クイズ</H2>
+        <H2 textAlign="center" color="$orange11">新着クイズ</H2>
 
         {quizzesStatus === "loading" || quizzesStatus === "idle" ? (
           <Text>読み込み中...</Text>
@@ -131,7 +130,6 @@ export default function Home() {
             <ListCard
               title="人気のカテゴリ"
               titleColor="$green9"
-              backgroundColor="white"
               list={categoryRanking.map((c) => ({ label: c.name, href: `/quiz?category=${c.id}` }))}
               columns={{ base: 2, md: 2 }}
             />
@@ -144,7 +142,6 @@ export default function Home() {
             <ListCard
               title="人気のキーワード"
               titleColor="$blue9"
-              backgroundColor="white"
               list={keywordRanking.map((k) => ({ label: k.keyword, href: `/quiz?keyword=${encodeURIComponent(k.keyword)}` }))}
               columns={{ base: 2, md: 2 }}
             />

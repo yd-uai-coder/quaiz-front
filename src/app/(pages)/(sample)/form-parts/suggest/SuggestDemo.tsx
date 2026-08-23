@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { z } from "zod";
 import { ListItem, Text, XStack, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Column } from "@/components/layout/column/Column";
-import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
-import { InputSuggest } from "@/components/parts/form/input/InputSuggest";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Column } from "@/components/ui/molecules/Column";
+import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
+import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
 import { applyRules, maxLength, requiredText } from "@/lib/schemas/validation-rules";
 
 const KEYWORD_MAX_LENGTH = 10;

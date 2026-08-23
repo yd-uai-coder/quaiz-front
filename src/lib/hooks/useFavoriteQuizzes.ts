@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 
+// お気に入り登録したクイズ一覧を取得する
 export function useFavoriteQuizzes(limit?: number) {
   const { favoriteQuizzes, favoriteQuizzesStatus, favoriteQuizzesError, fetchFavoriteQuizzes } = useQuizStore();
 

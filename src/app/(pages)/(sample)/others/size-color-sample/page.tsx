@@ -1,19 +1,10 @@
 "use client";
 
-import { Button, Text, XStack, YStack, Card } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { StyledButton } from "@/components/parts/styled/StyledButton";
+import { Button, Text, XStack, YStack } from "tamagui";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
 
-// テーマカラーの編集方法(tamagui.config.ts):
-// - blue/green/accentは既にパステル調に上書き済み。createV5Theme呼び出しの
-//   childrenThemes(blue/green)・accentオプションに渡す { light, dark } を
-//   pastelLight/pastelDark(彩度・明度を調整する関数)経由で作り直せば色味を変えられる。
-// - 上記以外(gray/red/yellow/pink/purple/teal/neutral)は@tamagui/configの
-//   defaultChildrenThemesそのまま(未調整)。個別に色味を変えたい場合は、
-//   @tamagui/colorsから元のRadixカラー(例: red/redDark)をimportし、blue/greenと
-//   同じパターンでchildrenThemesに `themeName: { light: ..., dark: ... }` を追加する。
-// - 各テーマ内の段階(1〜12)を個別に参照したい場合は$color1〜$color12トークンを使う
-//   (下のVIVIDS配列・カード一覧が実例)。
 const SIZES = ["$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10"] as const;
 const THEMES = [
   "gray",
@@ -29,7 +20,7 @@ const THEMES = [
   "accent",  
 ] as const;
 
-const VIVIDS=[
+const COLORS=[
   "$color1",
   "$color2",
   "$color3",
@@ -69,20 +60,20 @@ export default function SizeColorSamplePage() {
               </YStack>
             ))}
           </XStack>
-          <Card backgroundColor={themeName}>
+          <StyledCard padding={0} gap={0} backgroundColor={themeName}>
             <Text>
                 {themeName}
             </Text>
-          </Card>
+          </StyledCard>
 
-        {VIVIDS.map((vivid)=>(
-          <Card key={vivid} theme={themeName} backgroundColor={vivid}>
+        {COLORS.map((color)=>(
+          <StyledCard key={color} padding={0} gap={0} theme={themeName} backgroundColor={color}>
             <Text>
-                {themeName}+{vivid}
+                {themeName}+{color}
             </Text>
-          </Card>
+          </StyledCard>
 
-        ))}  
+        ))}
 
         </YStack>
       ))}

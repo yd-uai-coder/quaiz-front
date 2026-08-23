@@ -1,17 +1,6 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { XStack } from "tamagui";
-import { Column } from "@/components/parts/column/Column";
-import { Sidebar } from "@/components/layout/two-columns/Sidebar";
+import TwoColumnsLayout from "@/components/quiz/layout/TwoColumnsLayout";
 
-export default function TwoColumnsLayout({ children }: { children: ReactNode }) {
-  return (
-    <XStack flexDirection="column" $md={{ flexDirection: "row" }} gap="$4">
-      <Column flexGrow={2}>{children}</Column>
-      <Column flexGrow={1}>
-        <Sidebar />
-      </Column>
-    </XStack>
-  );
+export default function Layout({ children }: { children: ReactNode }) {
+  return <TwoColumnsLayout>{children}</TwoColumnsLayout>;
 }

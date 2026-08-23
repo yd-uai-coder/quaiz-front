@@ -1,10 +1,11 @@
 "use client";
 
-import  TokenInput  from "@/components/parts/form/TokenInput";
-import { InputSuggest } from "@/components/parts/form/input/InputSuggest";
-import InputSimpleText from "@/components/parts/form/input/InputSimpleText";
-import { Input, Text, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
+import  TokenInput  from "@/components/ui/organisms/TokenInput";
+import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
+import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
+import { Text, YStack } from "tamagui";
+import { StyledInput } from "@/components/ui/atoms/StyledInput";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
 
 const SUGGESTIONS = ["ラーメン", "うどん", "そば", "カレー", "寿司", "焼肉"];
 
@@ -16,7 +17,7 @@ export default function tokenInputPage() {
         description={"追加ボタン、またはEnterキーを押すと入力したテキストをトークンとして一覧に保持します。\n追加したテキストは✕ボタンで一覧から削除できます。"}
       />
       <TokenInput>
-        <Input/>
+        <StyledInput/>
       </TokenInput>
 
       <YStack gap="$2">
@@ -37,7 +38,7 @@ export default function tokenInputPage() {
           3件登録すると「追加」ボタンが無効化されます。
         </Text>
         <TokenInput maxTokens={3}>
-          <Input/>
+          <StyledInput/>
         </TokenInput>
       </YStack>
     </YStack>

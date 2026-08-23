@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 
-/**
- * 親の選択肢(例: 年)が変わったら、子の選択肢(例: 月)が新しい親のもとで無効な場合に
- * 自動でフォールバック値へリセットする「連動セレクト」の一般的な挙動。
- * 年月に限らず、カテゴリ/サブカテゴリ等の親子セレクトでも再利用できる。
- */
+// 親選択に連動して子選択肢を管理する(無効時は自動リセット)
 export function useCascadingSelection<Parent, Child>(
   initialParent: Parent,
   initialChild: Child,
@@ -18,9 +14,11 @@ export function useCascadingSelection<Parent, Child>(
 
   const childOptions = getChildOptions(parent);
 
+  // 親を更新し、子が新しい選択肢に無ければリセットする
   function setParent(next: Parent) {
     setParentState(next);
     const nextOptions = getChildOptions(next);
+    // 子が新しい選択肢に含まれない場合のみリセット
     if (!nextOptions.includes(child)) {
       setChild(fallbackChild(nextOptions));
     }

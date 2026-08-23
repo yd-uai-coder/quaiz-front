@@ -1,0 +1,143 @@
+"use client";
+
+import type { ReactElement } from "react";
+import { cloneElement, useMemo, useState } from "react";
+import { Button, Popover, Text, YStack } from "tamagui";
+
+type SuggestibleInputProps = {
+  value?: string;
+  defaultValue?: string;
+  onChangeText?: (text: string) => void;
+};
+
+export type InputSuggestProps = {
+  /** サジェスト機能を付与する対象。<InputSimpleText>または生の<Input>を1つだけ渡す */
+  children: ReactElement<SuggestibleInputProps>;
+  /** サジェスト候補の全件リスト */
+  suggestions: string[];
+  /** 外部から値を制御したい場合に指定する(TokenInputのようなcloneElementベースの親から
+      value/onChangeTextとして注入されても正しく動作するようにするため)。指定時はこちらが
+      表示値の真実の値になる。 */
+  value?: string;
+  /** 入力値が変化した(タイピング・候補選択いずれも)タイミングで呼ばれる */
+  onValueChange?: (value: string) => void;
+  /** onValueChangeのエイリアス。SuggestibleInputProps(value/defaultValue/onChangeText)と
+      構造的に互換にすることで、InputSuggest自身をTokenInputのような別のcloneElementベースの
+      親コンポーネントの子として渡しても(value/onChangeTextを注入されるだけで)正しく動作する。 */
+  onChangeText?: (value: string) => void;
+  /** ドロップダウンに表示する候補の最大件数(既定8) */
+  maxSuggestions?: number;
+  /** 候補ポップオーバーのzIndex(既定400)。PopoverのPortal(実際に重なり順を決めるレイヤー)には
+      ルートの<Popover>のzIndexプロパティしか伝わらないため、必ずこの値をルートのPopoverへ渡す。
+      Sheet等、より高いzIndexの要素の中にネストする場合はそれを上回る値を指定しないと
+      候補が下に隠れて見えなくなる */
+  zIndex?: number;
+};
+
+/** 全角/半角・カタカナ/ひらがな・大文字小文字の違いを吸収して検索用に正規化する */
+function normalizeSuggestText(text: string): string {
+  return text
+    .normalize("NFKC")
+    .replace(/[ァ-ヶ]/g, (char) =>
+      String.fromCharCode(char.charCodeAt(0) - 0x60)
+    )
+    .toLowerCase();
+}
+
+// 入力中の文字列に応じて候補一覧をポップオーバー表示する入力ラッパー
+export function InputSuggest({
+  children,
+  suggestions,
+  value: controlledValue,
+  onValueChange,
+  onChangeText,
+  maxSuggestions = 8,
+  zIndex = 400,
+}: InputSuggestProps) {
+  const [internalValue, setInternalValue] = useState(children.props.value ?? children.props.defaultValue ?? "");
+  const value = controlledValue ?? internalValue;
+  const [open, setOpen] = useState(false);
+  const normalizedSuggestions = useMemo(
+    () =>
+      suggestions.map((text) => ({
+        original: text,
+        normalized: normalizeSuggestText(text),
+      })),
+    [suggestions]
+  );
+
+  const filtered = useMemo(() => {
+    const keyword = normalizeSuggestText(value);
+    // 未入力なら候補を出さない
+    if (!keyword) {
+      return [];
+    }
+    return normalizedSuggestions
+      .filter((item) => item.normalized.startsWith(keyword))
+      .slice(0, maxSuggestions)
+      .map((item) => item.original);
+  }, [value, normalizedSuggestions, maxSuggestions]);
+    
+  // 入力値を更新し候補ポップオーバーの開閉を切り替える
+  function handleChangeText(text: string) {
+    setInternalValue(text);
+    onValueChange?.(text);
+    onChangeText?.(text);
+    children.props.onChangeText?.(text);
+    setOpen(text.length > 0);
+  }
+
+  // 候補選択時に値を確定してポップオーバーを閉じる
+  function selectSuggestion(suggestion: string) {
+    setInternalValue(suggestion);
+    onValueChange?.(suggestion);
+    onChangeText?.(suggestion);
+    setOpen(false);
+  }
+
+  // onFocus経由で「候補があれば再オープンする」処理も検討したが、Popoverが
+  // クローズ時にフォーカスをトリガー(この入力欄自身)へ戻す既定挙動と衝突し、
+  // クリックアウトサイド/Escapeで閉じた直後に即座に再オープンしてしまう不具合を
+  // 実際に踏んだ(Playwrightで実測: クリックアウトサイド後もdata-state="open"のまま)。
+  // そのため再オープンはタイピング(onChangeText)時のみに限定している。
+  const clonedChild = cloneElement(children, {
+    value,
+    onChangeText: handleChangeText,
+  });
+
+  return (
+    <Popover
+      open={open && filtered.length > 0}
+      onOpenChange={setOpen}
+      placement="bottom-start"
+      zIndex={zIndex}
+    >
+      <Popover.Trigger asChild>{clonedChild}</Popover.Trigger>
+      <Popover.Content
+        padding="$2"
+        borderWidth={1}
+        borderColor="$borderColor"
+        elevation="$4"
+        disableFocusScope
+        // Popover.Contentは既定でbackgroundColorを持たずページ背景と同化するため
+        // (DataFilter.tsxで実際に踏んだ既知不具合)、最初から明示指定している。
+        backgroundColor="$color2"
+      >
+        <YStack gap="$1" minWidth={200}>
+          {/* 候補を1件ずつ描画 */}
+          {filtered.map((suggestion) => (
+            <Button
+              key={suggestion}
+              chromeless
+              justifyContent="flex-start"
+              size="$3"
+              onPress={() => selectSuggestion(suggestion)}
+            >
+              <Text>{suggestion}</Text>
+            </Button>
+          ))}
+        </YStack>
+      </Popover.Content>
+    </Popover>
+  );
+}

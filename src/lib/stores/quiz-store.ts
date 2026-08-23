@@ -56,6 +56,14 @@ type QuizStore = {
   missedQuizzesError: string | null;
   fetchMissedQuizzes: (limit?: number) => Promise<void>;
 
+  // マイページのカテゴリ分布グラフ用。「回答済み全件」を返すAPIが無いため、
+  // corrected:true/falseの2回のfetchを結合して近似する(limitを超える回答履歴が
+  // ある場合は不完全になる)。
+  answeredQuizzes: QuizListItem[];
+  answeredQuizzesStatus: AsyncStatus;
+  answeredQuizzesError: string | null;
+  fetchAnsweredQuizzes: (limit?: number) => Promise<void>;
+
   // サイドバーの「新着クイズ」用。サイドバーは/quizページ(独自にlist/fetchListを使う)にも
   // 同時に表示されるため、上のlist/listStatusを共用すると互いの結果を上書きしてしまう。
   // my-pageの3セクションと同じ理由で専用スロットを持つ。
@@ -191,6 +199,26 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       set({
         missedQuizzesStatus: "error",
         missedQuizzesError: e instanceof Error ? e.message : "取得に失敗しました",
+      });
+    }
+  },
+
+  answeredQuizzes: [],
+  answeredQuizzesStatus: "idle",
+  answeredQuizzesError: null,
+  fetchAnsweredQuizzes: async (limit) => {
+    if (get().answeredQuizzesStatus === "loading") return;
+    set({ answeredQuizzesStatus: "loading", answeredQuizzesError: null });
+    try {
+      const [correctedRes, missedRes] = await Promise.all([
+        fetchQuizzes({ corrected: true, limit }),
+        fetchQuizzes({ corrected: false, limit }),
+      ]);
+      set({ answeredQuizzes: [...correctedRes.items, ...missedRes.items], answeredQuizzesStatus: "success" });
+    } catch (e) {
+      set({
+        answeredQuizzesStatus: "error",
+        answeredQuizzesError: e instanceof Error ? e.message : "取得に失敗しました",
       });
     }
   },

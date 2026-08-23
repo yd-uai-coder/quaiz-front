@@ -1,8 +1,9 @@
 "use client";
 
-import { Card, H3, Text, XStack, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { Column } from "@/components/parts/column/Column";
+import { H3, Text, XStack, YStack } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { Column } from "@/components/ui/molecules/Column";
 
 const COLUMN_COUNT = 3;
 const CARDS_PER_COLUMN = 3;
@@ -19,8 +20,10 @@ function columnCards() {
   return Array.from({ length: COLUMN_COUNT }, (_, columnIndex) => (
     <Column key={columnIndex}>
       {Array.from({ length: CARDS_PER_COLUMN }, (_, cardIndex) => (
-        <Card
+        <StyledCard
           key={cardIndex}
+          padding={0}
+          gap={0}
           theme={cardIndex % 2 === 0 ? "green" : "blue"}
           aspectRatio="1/1"
           backgroundColor="$color4"
@@ -35,7 +38,7 @@ function columnCards() {
           <Text fontSize="$7" fontWeight="700" color="$color11">
             {`${columnIndex + 1}-${cardIndex + 1}`}
           </Text>
-        </Card>
+        </StyledCard>
       ))}
     </Column>
   ));

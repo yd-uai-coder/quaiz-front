@@ -18,7 +18,9 @@ export const useKeywordStore = create<KeywordStore>((set, get) => ({
   items: [],
   status: "idle",
   error: null,
+  // キーワード一覧を取得する
   fetch: async () => {
+    // 取得中なら重複実行しない
     if (get().status === "loading") return;
     set({ status: "loading", error: null });
     try {
@@ -32,7 +34,9 @@ export const useKeywordStore = create<KeywordStore>((set, get) => ({
   ranking: [],
   rankingStatus: "idle",
   rankingError: null,
+  // 人気キーワードランキングを取得する
   fetchRanking: async (limit) => {
+    // 取得中なら重複実行しない
     if (get().rankingStatus === "loading") return;
     set({ rankingStatus: "loading", rankingError: null });
     try {

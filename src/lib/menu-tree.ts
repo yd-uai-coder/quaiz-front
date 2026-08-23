@@ -11,7 +11,7 @@ export const MENU_TREE: MenuGroup[] = [
     label: "Quiz",
     children: [
       { label: "クイズをつくる", href: "/quiz/generate" },
-      { label: "クイズをさがす", href: "/quiz" },
+      { label: "クイズをえらぶ", href: "/quiz" },
     ],
   },
     {

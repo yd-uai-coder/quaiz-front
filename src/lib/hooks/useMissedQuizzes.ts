@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 
+// 間違えたクイズ一覧を取得する
 export function useMissedQuizzes(limit?: number) {
   const { missedQuizzes, missedQuizzesStatus, missedQuizzesError, fetchMissedQuizzes } = useQuizStore();
 

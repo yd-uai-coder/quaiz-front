@@ -1,11 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { H2, Text, YStack, XStack, Card } from "tamagui";
-import { LayoutList } from "@/components/layout/list/LayoutList";
-import { Column } from "@/components/parts/column/Column";
-import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/parts/quiz/QuizListItemsConfig";
-import { QuizRowMenu } from "@/components/parts/quiz/QuizRowMenu";
+import { H2, Text, YStack, XStack } from "tamagui";
+import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { QuizStatCard } from "@/components/quiz/quiz/QuizStatCard";
+import { LayoutList } from "@/components/ui/organisms/LayoutList";
+import { Column } from "@/components/ui/molecules/Column";
+import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
+import { QuizRowMenu } from "@/components/quiz/quiz/QuizRowMenu";
 import { useMyQuizzes } from "@/lib/hooks/useMyQuizzes";
 import { useFavoriteQuizzes } from "@/lib/hooks/useFavoriteQuizzes";
 import { useMissedQuizzes } from "@/lib/hooks/useMissedQuizzes";
@@ -22,18 +24,17 @@ export default function MyPage() {
   const fetchFavoriteQuizzes = useQuizStore((s) => s.fetchFavoriteQuizzes);
   const fetchMissedQuizzes = useQuizStore((s) => s.fetchMissedQuizzes);
 
+  // クイズ詳細ページへ遷移する
   function goToQuiz(row: QuizRow) {
     router.push(`/quiz/${row.id}`);
   }
 
   return (
     <YStack gap="$8" >
-      <Card
-        backgroundColor="white"
-        padding="$4"
-        gap="$4"
-      >
+      <QuizStatCard />
+      <StyledCard>
         <H2 textAlign="center" color="$blue9">つくったクイズ</H2>
+        {/* 読み込み中/エラー/一覧を状態で切替 */}
         {myQuizzes.status === "loading" || myQuizzes.status === "idle" ? (
           <Text>読み込み中...</Text>
         ) : myQuizzes.status === "error" ? (
@@ -48,15 +49,12 @@ export default function MyPage() {
             rowMenu={(row) => <QuizRowMenu row={row} onDeleted={() => fetchMyQuizzes(SECTION_LIMIT)} />}
           />
         )}
-      </Card>
+      </StyledCard>
       <XStack flexDirection="column" $md={{ flexDirection: "row" }} gap="$4">
         <Column flexGrow={1}>
-          <Card
-            backgroundColor="white"
-            padding="$4"
-            gap="$4"
-          >
+          <StyledCard>
           <H2 textAlign="center" color="$green9">最近のお気に入り</H2>
+          {/* 読み込み中/エラー/一覧を状態で切替 */}
           {favoriteQuizzes.status === "loading" || favoriteQuizzes.status === "idle" ? (
             <Text>読み込み中...</Text>
           ) : favoriteQuizzes.status === "error" ? (
@@ -73,15 +71,12 @@ export default function MyPage() {
               )}
             />
           )}
-        </Card>
+        </StyledCard>
         </Column>
         <Column flexGrow={1}>
-          <Card
-            backgroundColor="white"
-            padding="$4"
-            gap="$4"
-          >
-            <H2 textAlign="center" color="$accent9">間違えた問題</H2>
+          <StyledCard>
+            <H2 textAlign="center" color="orange">間違えた問題</H2>
+            {/* 読み込み中/エラー/一覧を状態で切替 */}
             {missedQuizzes.status === "loading" || missedQuizzes.status === "idle" ? (
               <Text>読み込み中...</Text>
             ) : missedQuizzes.status === "error" ? (
@@ -98,7 +93,7 @@ export default function MyPage() {
                 )}
               />
             )}
-          </Card>
+          </StyledCard>
         </Column>
       </XStack>
     </YStack>

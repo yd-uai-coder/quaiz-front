@@ -22,6 +22,7 @@ export const useAuthStore = create<AuthStore>()(
       refreshToken: null,
       status: "idle",
       error: null,
+      // メール/パスワードでログインしトークンを保存する
       login: async (email, password) => {
         set({ status: "loading", error: null });
         try {
@@ -34,10 +35,12 @@ export const useAuthStore = create<AuthStore>()(
           return false;
         }
       },
+      // トークンを破棄しサーバー側もログアウトさせる
       logout: async () => {
         const refreshToken = get().refreshToken;
         set({ accessToken: null, refreshToken: null, status: "idle", error: null });
         useUserStore.getState().resetProfile();
+        // リフレッシュトークンがあればサーバーも失効させる
         if (refreshToken) {
           try {
             await fetchLogout(refreshToken);

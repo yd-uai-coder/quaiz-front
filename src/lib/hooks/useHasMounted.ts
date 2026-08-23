@@ -2,16 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 
+// 変化しない購読(値は常にtrue/falseの固定スナップショット)
 function subscribe() {
   return () => {};
 }
 
-/**
- * True only after the client has hydrated; false during SSR and the initial
- * client render. Use this to gate any rendering that depends on client-only
- * state (e.g. localStorage) so the first client render matches the server
- * render exactly, avoiding hydration mismatches.
- */
+// クライアントでマウント完了後にtrueを返す(hydration不一致回避用)
 export function useHasMounted() {
   return useSyncExternalStore(
     subscribe,

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 import type { QuizListParams } from "@/lib/api/endpoints";
 
+// 条件付きでクイズ一覧を取得する
 export function useQuizzes(params?: QuizListParams) {
   const { list, listTotal, listPage, listLimit, listStatus, listError, fetchList } = useQuizStore();
 

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useKeywordStore } from "@/lib/stores/keyword-store";
 
+// 人気キーワードランキングを取得する
 export function useKeywordRanking(limit?: number) {
   const { ranking, rankingStatus, rankingError, fetchRanking } = useKeywordStore();
 

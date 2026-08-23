@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { H3, Paragraph, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { LayoutTabs } from "@/components/layout/tabs/LayoutTabs";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { LayoutTabs } from "@/components/ui/organisms/LayoutTabs";
 
 function TabContentA() {
   return <Paragraph>タブAの内容です。</Paragraph>;

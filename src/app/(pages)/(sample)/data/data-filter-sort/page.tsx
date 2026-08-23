@@ -3,8 +3,8 @@ import categoriesData from "@/data/shop-categories.json";
 import colorsData from "@/data/shop-colors.json";
 import sizesData from "@/data/shop-sizes.json";
 import variantsData from "@/data/shop-product-variants.json";
-import { Breadcrumb } from "@/components/parts/breadcrumb/Breadcrumb";
-import { DataViewer } from "@/components/parts/data/DataViewer";
+import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { DataViewer } from "@/components/ui/organisms/DataViewer";
 
 // src/db/db:export-jsonで生成した静的スナップショット(DB/Turso不要で動作する)。
 const categoryRows = categoriesData as unknown as ShopCategory[];
