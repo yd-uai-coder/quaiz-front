@@ -1,9 +1,9 @@
 "use client";
 
 import { H3, Text, XStack, YStack } from "tamagui";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { Column } from "@/components/ui/molecules/Column";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { Column } from "@/components/ui/primitives/Column";
 
 const COLUMN_COUNT = 3;
 const CARDS_PER_COLUMN = 3;

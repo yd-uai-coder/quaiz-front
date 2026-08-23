@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { H2, Text, YStack, XStack } from "tamagui";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { QuizStatCard } from "@/components/quiz/quiz/QuizStatCard";
-import { LayoutList } from "@/components/ui/organisms/LayoutList";
-import { Column } from "@/components/ui/molecules/Column";
+import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
+import { Column } from "@/components/ui/primitives/Column";
 import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { QuizRowMenu } from "@/components/quiz/quiz/QuizRowMenu";
 import { useMyQuizzes } from "@/lib/hooks/useMyQuizzes";

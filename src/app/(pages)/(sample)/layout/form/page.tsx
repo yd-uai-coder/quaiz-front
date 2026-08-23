@@ -1,8 +1,8 @@
 "use client";
 
 import { YStack } from "tamagui";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { LayoutForm } from "@/components/ui/organisms/LayoutForm";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { LayoutForm } from "@/components/ui/form/sample-form/LayoutForm";
 
 export default function LayoutPage() {
   return (

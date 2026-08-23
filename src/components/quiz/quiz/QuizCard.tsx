@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { H2, Paragraph, YStack, type ButtonProps } from "tamagui";
-import { ButtonWithDialog } from "@/components/ui/molecules/ButtonWithDialog";
+import { ButtonWithDialog } from "@/components/ui/layout-blocks/ButtonWithDialog";
 import { DialogContentAnswer } from "@/components/quiz/quiz/DialogContentAnswer";
 import { FavoriteConfirmDialog } from "@/components/quiz/quiz/FavoriteConfirmDialog";
 import { LoginRequiredDialog } from "@/components/quiz/auth/LoginRequiredDialog";

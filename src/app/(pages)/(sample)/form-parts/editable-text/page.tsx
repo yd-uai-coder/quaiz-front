@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { H3, YStack } from "tamagui";
-import { StyledInput } from "@/components/ui/atoms/StyledInput";
-import { StyledTextArea } from "@/components/ui/atoms/StyledTextArea";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { EditableTextField } from "@/components/ui/organisms/EditableTextField";
+import { StyledInput } from "@/components/ui/primitives/StyledInput";
+import { StyledTextArea } from "@/components/ui/primitives/StyledTextArea";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { EditableTextField } from "@/components/ui/form/EditableTextField";
 
 export default function EditableTextPage() {
   const [singleLineValue, setSingleLineValue] = useState("クリックして編集できます");

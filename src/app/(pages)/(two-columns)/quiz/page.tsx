@@ -3,22 +3,22 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Text } from "tamagui";
-import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
-import { LayoutList } from "@/components/ui/organisms/LayoutList";
+import SelectGroupWithLabel from "@/components/ui/form/SelectGroupWithLabel";
+import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import {
   DataFilterMultiple,
   applyDataFilterMultiple,
   type DataFilterMultipleValue,
-} from "@/components/ui/organisms/DataFilterMultiple";
-import { DataPagination } from "@/components/ui/molecules/DataPagination";
+} from "@/components/ui/data/DataFilterMultiple";
+import { DataPagination } from "@/components/ui/data/DataPagination";
 import { useFilterSortPagination } from "@/lib/hooks/useFilterSortPagination";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useQuizStore } from "@/lib/stores/quiz-store";
 import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { QUIZ_FILTER_FIELDS } from "./quizFilterFields";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
-import { ButtonWithSheet } from "@/components/ui/molecules/ButtonWithSheet";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
+import { ButtonWithSheet } from "@/components/ui/layout-blocks/ButtonWithSheet";
 import { QuizRowMenu } from "@/components/quiz/quiz/QuizRowMenu";
 
 type QuizSortValue = "newest" | "oldest";

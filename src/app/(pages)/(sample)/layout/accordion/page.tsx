@@ -1,7 +1,7 @@
 "use client";
 import { YStack } from "tamagui";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { AccordionExclusive } from "@/components/ui/organisms/AccordionExclusive";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { AccordionExclusive } from "@/components/ui/layout-blocks/AccordionExclusive";
 export default function AccordionSamplePage() {
   return (
     <YStack>

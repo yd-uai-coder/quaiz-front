@@ -2,15 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { H3, Text, Group, Separator } from "tamagui";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
-import { LayoutList } from "@/components/ui/organisms/LayoutList";
+import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/quiz/quiz/QuizListItemsConfig";
-import { ListCard } from "@/components/ui/molecules/ListCard";
+import { ListCard } from "@/components/ui/data/ListCard";
 import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
 import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
 import { useLatestQuizzes } from "@/lib/hooks/useLatestQuizzes";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
 
 const RANKING_LIMIT = 4;
 const LATEST_QUIZZES_LIMIT = 3;

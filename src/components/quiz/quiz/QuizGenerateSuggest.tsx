@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { z } from "zod";
 import { YStack } from "tamagui";
-import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
-import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
-import  TokenInput  from "@/components/ui/organisms/TokenInput";
+import InputSimpleText from "@/components/ui/form/InputSimpleText";
+import { InputSuggest } from "@/components/ui/form/InputSuggest";
+import  TokenInput  from "@/components/ui/form/TokenInput";
 
 import { applyRules, maxLength } from "@/lib/schemas/validation-rules";
 

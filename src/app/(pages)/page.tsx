@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { H1, H2,  Paragraph, Text, YStack,XStack } from "tamagui";
-import { Hero } from "@/components/ui/organisms/Hero";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
-import { LayoutList } from "@/components/ui/organisms/LayoutList";
-import { ListCard } from "@/components/ui/molecules/ListCard";
-import { Column } from "@/components/ui/molecules/Column";
+import { Hero } from "@/components/ui/media/Hero";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
+import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
+import { ListCard } from "@/components/ui/data/ListCard";
+import { Column } from "@/components/ui/primitives/Column";
 import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";

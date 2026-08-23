@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutListRowMenu } from "@/components/ui/organisms/LayoutListRowMenu";
+import { LayoutListRowMenu } from "@/components/ui/layout-blocks/LayoutListRowMenu";
 import { QuizDeleteConfirmDialog } from "@/components/quiz/quiz/QuizDeleteConfirmDialog";
 import { LoginRequiredDialog } from "@/components/quiz/auth/LoginRequiredDialog";
 import { useUserProfile } from "@/lib/hooks/useUserProfile";

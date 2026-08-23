@@ -1,10 +1,10 @@
 "use client";
 
 import { H3, Text, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { LayoutGrid } from "@/components/ui/organisms/LayoutGrid";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { LayoutGrid } from "@/components/ui/layout-blocks/LayoutGrid";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { useShuffle } from "@/lib/hooks/useShuffle";
 
 const SAMPLE_ITEMS = ["sample_1", "sample_2", "sample_3", "sample_4"];

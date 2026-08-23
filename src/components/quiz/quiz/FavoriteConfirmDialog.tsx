@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AlertDialog, YStack } from "tamagui";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
 
 export type FavoriteConfirmDialogProps = {
   open: boolean;

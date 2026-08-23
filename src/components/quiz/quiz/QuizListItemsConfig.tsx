@@ -1,7 +1,7 @@
 "use client";
 
 import { Separator, Text, XStack, YStack } from "tamagui";
-import type { LayoutListItemConfig } from "@/components/ui/organisms/LayoutList";
+import type { LayoutListItemConfig } from "@/components/ui/layout-blocks/LayoutList";
 import type { QuizListItem } from "@/lib/api/types";
 
 export type QuizRow = QuizListItem;

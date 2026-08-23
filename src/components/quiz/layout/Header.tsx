@@ -1,8 +1,8 @@
 "use client";
 
 import { H3, XStack } from "tamagui";
-import { MenuToggleButton } from "@/components/ui/atoms/MenuToggleButton";
-import { ThemeToggleButton } from "@/components/ui/atoms/ThemeToggleButton";
+import { MenuToggleButton } from "@/components/ui/primitives/MenuToggleButton";
+import { ThemeToggleButton } from "@/components/ui/primitives/ThemeToggleButton";
 import { HEADER_HEIGHT } from "./layout-constants";
 
 // ページ上部に固定表示するロゴ・メニュー・テーマ切替を含むヘッダー

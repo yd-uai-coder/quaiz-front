@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { XStack } from "tamagui";
-import { Column } from "@/components/ui/molecules/Column";
+import { Column } from "@/components/ui/primitives/Column";
 import { Sidebar } from "@/components/quiz/layout/Sidebar";
 
 // 本文とサイドバーを並べる2カラムレイアウト

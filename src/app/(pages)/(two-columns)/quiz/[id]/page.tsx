@@ -2,8 +2,8 @@
 
 import { useParams } from "next/navigation";
 import { Text } from "tamagui";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { QuizCard } from "@/components/quiz/quiz/QuizCard";
 import { useQuiz } from "@/lib/hooks/useQuiz";
 import { useShuffle } from "@/lib/hooks/useShuffle";

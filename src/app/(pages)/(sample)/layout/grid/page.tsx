@@ -1,9 +1,9 @@
 "use client";
 
 import { H3, Text, YStack } from "tamagui";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { LayoutGrid } from "@/components/ui/organisms/LayoutGrid";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { LayoutGrid } from "@/components/ui/layout-blocks/LayoutGrid";
 
 // LayoutGridが提供するアスペクト比ラッパーいっぱいに広がるよう、Cardにwidth/height100%を指定している。
 // コンポーネント(<GridCells />)として呼ぶのではなく配列を返すプレーンな関数にしている点に注意:

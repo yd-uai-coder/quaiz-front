@@ -1,9 +1,9 @@
 "use client";
 
 import { Button, Text, XStack, YStack } from "tamagui";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
 
 const SIZES = ["$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10"] as const;
 const THEMES = [

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertDialog, Text, XStack } from "tamagui";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import { ApiError } from "@/lib/api/client";
 import { fetchDeleteQuiz } from "@/lib/api/endpoints";
 

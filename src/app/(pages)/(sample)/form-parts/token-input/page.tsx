@@ -1,11 +1,11 @@
 "use client";
 
-import  TokenInput  from "@/components/ui/organisms/TokenInput";
-import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
-import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
+import  TokenInput  from "@/components/ui/form/TokenInput";
+import { InputSuggest } from "@/components/ui/form/InputSuggest";
+import InputSimpleText from "@/components/ui/form/InputSimpleText";
 import { Text, YStack } from "tamagui";
-import { StyledInput } from "@/components/ui/atoms/StyledInput";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
+import { StyledInput } from "@/components/ui/primitives/StyledInput";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
 
 const SUGGESTIONS = ["ラーメン", "うどん", "そば", "カレー", "寿司", "焼肉"];
 

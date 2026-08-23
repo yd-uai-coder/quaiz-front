@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { H3, Text, YStack, XStack } from "tamagui";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import { CalendarCard } from "@/components/ui/organisms/CalendarCard";
-import DatePickerWithLabel from "@/components/ui/organisms/DatePickerWithLabel";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import { CalendarCard } from "@/components/ui/media/CalendarCard";
+import DatePickerWithLabel from "@/components/ui/form/DatePickerWithLabel";
 
 export default function CalendarPage() {
   const [confirmedDate, setConfirmedDate] = useState<string | undefined>();

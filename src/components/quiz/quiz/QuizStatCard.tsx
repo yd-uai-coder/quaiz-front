@@ -1,12 +1,12 @@
 "use client";
 
 import { H2,Text,YStack,XStack } from "tamagui";
-import { StatCard } from "@/components/ui/molecules/StatCard";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { PieChart } from "@/components/ui/molecules/PieChart";
+import { StatCard } from "@/components/ui/data/StatCard";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { PieChart } from "@/components/ui/charts/PieChart";
 import { useUserSummary } from "@/lib/hooks/useUserSummary";
 import { useAnsweredQuizzesByCategory } from "@/lib/hooks/useAnsweredQuizzesByCategory";
-import { Column } from "@/components/ui/molecules/Column";
+import { Column } from "@/components/ui/primitives/Column";
 
 // 正解数/回答数とカテゴリ分布を並べて表示する成績カード
 export function QuizStatCard() {

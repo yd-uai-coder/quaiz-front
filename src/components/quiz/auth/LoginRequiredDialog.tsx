@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Dialog, XStack } from "tamagui";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
 
 export type LoginRequiredDialogCloseBehavior = "stay" | "redirectHome";
 

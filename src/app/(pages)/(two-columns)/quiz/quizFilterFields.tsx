@@ -1,15 +1,15 @@
 "use client";
 
 import { YStack } from "tamagui";
-import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
-import { CheckboxWithLabel } from "@/components/ui/molecules/CheckboxWithLabel";
-import { InputSuggest } from "@/components/ui/molecules/InputSuggest";
-import InputSimpleText from "@/components/ui/molecules/InputSimpleText";
-import TokenInput from "@/components/ui/organisms/TokenInput";
+import SelectGroupWithLabel from "@/components/ui/form/SelectGroupWithLabel";
+import { CheckboxWithLabel } from "@/components/ui/form/CheckboxWithLabel";
+import { InputSuggest } from "@/components/ui/form/InputSuggest";
+import InputSimpleText from "@/components/ui/form/InputSimpleText";
+import TokenInput from "@/components/ui/form/TokenInput";
 import {
   defineDataFilterMultipleField,
   type DataFilterMultipleFieldConfig,
-} from "@/components/ui/organisms/DataFilterMultiple";
+} from "@/components/ui/data/DataFilterMultiple";
 import type { QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
 import { useCategories } from "@/lib/hooks/useCategories";
 import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";

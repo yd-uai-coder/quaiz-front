@@ -6,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Text, YStack } from "tamagui";
-import { StyledCard } from "@/components/ui/atoms/StyledCard";
-import { StyledHeader } from "@/components/ui/atoms/StyledHeader";
-import { StyledButton } from "@/components/ui/atoms/StyledButton";
-import InputEmail from "@/components/ui/molecules/InputEmail";
-import InputPassword from "@/components/ui/molecules/InputPassword";
+import { StyledCard } from "@/components/ui/primitives/StyledCard";
+import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
+import InputEmail from "@/components/ui/form/InputEmail";
+import InputPassword from "@/components/ui/form/InputPassword";
 import { applyRules, requiredText, validEmail } from "@/lib/schemas/validation-rules";
 import { useAuthStore } from "@/lib/stores/auth-store";
 

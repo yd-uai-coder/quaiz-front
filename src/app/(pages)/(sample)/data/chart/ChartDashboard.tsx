@@ -2,13 +2,13 @@
 
 import { useMemo } from "react";
 import { XStack, YStack } from "tamagui";
-import { BarChartCard } from "@/components/ui/organisms/BarChartCard";
-import { LineChartCard } from "@/components/ui/organisms/LineChartCard";
-import { PieChartCard } from "@/components/ui/organisms/PieChartCard";
-import { RegionStatRow } from "@/components/ui/organisms/RegionStatRow";
-import { Column } from "@/components/ui/molecules/Column";
-import { Breadcrumb } from "@/components/ui/molecules/Breadcrumb";
-import SelectGroupWithLabel from "@/components/ui/molecules/SelectGroupWithLabel";
+import { BarChartCard } from "@/components/ui/charts/BarChartCard";
+import { LineChartCard } from "@/components/ui/charts/LineChartCard";
+import { PieChartCard } from "@/components/ui/charts/PieChartCard";
+import { RegionStatRow } from "@/components/ui/data/RegionStatRow";
+import { Column } from "@/components/ui/primitives/Column";
+import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
+import SelectGroupWithLabel from "@/components/ui/form/SelectGroupWithLabel";
 import type { ShopMonthlyOrderSummary, ShopMonthlyTarget } from "@/db/schema";
 import { useCascadingSelection } from "@/lib/hooks/useCascadingSelection";
 import { useTrailingWindow } from "@/lib/hooks/useTrailingWindow";
