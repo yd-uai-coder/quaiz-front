@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import { sampleFormSubmissionSchema } from "@/lib/schemas/sample-form-schema";
-import type { SampleFormSubmission, SampleFormValues } from "@/lib/schemas/sample-form-schema";
+import { sampleFormSubmissionSchema } from "./sample-form-schema";
+import type { SampleFormSubmission, SampleFormValues } from "./sample-form-schema";
 
 export type { SampleFormSubmission, SampleFormValues };
 

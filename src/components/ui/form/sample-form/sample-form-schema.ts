@@ -9,7 +9,7 @@ import {
   requiredSelection,
   requiredText,
   requiredTrue,
-} from "./validation-rules";
+} from "@/lib/schemas/validation-rules";
 
 const USER_MAX_LENGTH = 10
 const MAIL_MAX_LENGTH = 254;

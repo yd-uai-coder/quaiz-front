@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { TamaguiProvider } from "tamagui";
 import tamaguiConfig from "../../../../tamagui.config";
 import { Counter } from "./Counter";
-import { useCounterStore } from "@/lib/stores/counter-store";
+import { useCounterStore } from "./counter-store";
 
 function renderCounter() {
   return render(

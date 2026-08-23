@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button, XStack, Label } from "tamagui";
 import { StyledInput } from "@/components/ui/primitives/StyledInput";
-import type { TimerStoreInstance } from "@/lib/stores/timer-store";
+import type { TimerStoreInstance } from "./timer-store";
 
 type Props = {
   store: TimerStoreInstance;

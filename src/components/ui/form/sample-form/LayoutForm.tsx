@@ -14,8 +14,8 @@ import InputSimpleText from "@/components/ui/form/InputSimpleText";
 import TextAreaWithLabel from "@/components/ui/form/TextAreaWithLabel";
 import RadioGroupWithLabel from "@/components/ui/form/RadioGroupWithLabel";
 import SelectGroupWithLabel from "@/components/ui/form/SelectGroupWithLabel";
-import { sampleFormSchema } from "@/lib/schemas/sample-form-schema";
-import type { SampleFormValues } from "@/lib/schemas/sample-form-schema";
+import { sampleFormSchema } from "./sample-form-schema";
+import type { SampleFormValues } from "./sample-form-schema";
 import { SubmissionSummary } from "./SubmissionSummary";
 
 const LABEL_WIDTH = 84

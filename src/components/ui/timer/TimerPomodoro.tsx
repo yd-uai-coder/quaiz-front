@@ -5,7 +5,7 @@ import { YStack } from "tamagui";
 import {
   createTimerStore,
   type TimerStoreInstance,
-} from "@/lib/stores/timer-store";
+} from "./timer-store";
 import { TimerLabel } from "@/components/ui/primitives/TimerLabel";
 import { TimerValue } from "@/components/ui/primitives/TimerValue";
 import { TimerSetter } from "@/components/ui/timer/TimerSetter";

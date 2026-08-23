@@ -1,7 +1,7 @@
 "use client";
 
 import { Text, YStack } from "tamagui";
-import type { SampleFormValues } from "@/lib/stores/sample-form-store";
+import type { SampleFormValues } from "./sample-form-store";
 
 const FIELD_LABELS: { key: keyof SampleFormValues; label: string }[] = [
   { key: "user", label: "名前" },

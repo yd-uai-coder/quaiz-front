@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, H1, Text, XStack, YStack } from "tamagui";
-import { useCounterStore } from "@/lib/stores/counter-store";
+import { useCounterStore } from "./counter-store";
 import { StyledButton } from "@/components/ui/primitives/StyledButton";
 
 // 増減・リセットが可能なカウンター表示のサンプル
