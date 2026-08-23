@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Next + Tamagui Templates",
   description: "Next.js + Tamagui UI template collection",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

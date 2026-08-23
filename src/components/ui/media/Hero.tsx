@@ -20,6 +20,8 @@ type HeroProps = {
   overlayOpacity?: number;
   /** imageRight/imageLeftモード時、画像側に重ねる追加コンテンツ(任意) */
   imageOverlay?: ReactNode;
+  /** 画像のobject-fit(既定"cover") */
+  imageObjectFit?: React.CSSProperties["objectFit"];
 };
 
 // 画像と任意の網掛け・重ねコンテンツをまとめて表示する内部部品
@@ -28,12 +30,14 @@ function ImagePane({
   imageAlt,
   overlayColor,
   overlayOpacity,
+  objectFit,
   content,
 }: {
   imageSrc: string;
   imageAlt: string;
   overlayColor: HeroOverlayColor;
   overlayOpacity: number;
+  objectFit: React.CSSProperties["objectFit"];
   content?: ReactNode;
 }) {
   const rgb = overlayColor === "white" ? "255,255,255" : "0,0,0";
@@ -49,7 +53,7 @@ function ImagePane({
         right={0}
         width="100%"
         height="100%"
-        objectFit="cover"
+        objectFit={objectFit}
       />
       {/* コンテンツがあれば網掛けと共に表示 */}
       {content ? (
@@ -82,6 +86,7 @@ export function Hero({
   overlayColor = "black",
   overlayOpacity = 0.4,
   imageOverlay,
+  imageObjectFit = "cover",
 }: HeroProps) {
   // 背景モードなら画像1枚に重ねて表示
   if (mode === "background") {
@@ -92,6 +97,7 @@ export function Hero({
           imageAlt={imageAlt}
           overlayColor={overlayColor}
           overlayOpacity={overlayOpacity}
+          objectFit={imageObjectFit}
           content={children}
         />
       </YStack>
@@ -117,6 +123,7 @@ export function Hero({
           imageAlt={imageAlt}
           overlayColor={overlayColor}
           overlayOpacity={overlayOpacity}
+          objectFit={imageObjectFit}
           content={imageOverlay}
         />
       </YStack>

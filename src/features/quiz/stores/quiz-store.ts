@@ -8,12 +8,15 @@ import {
   type QuizListParams,
 } from "@/features/quiz/api/quizzes";
 import type { AsyncStatus } from "@/lib/api/types";
+import { isCacheFresh } from "@/lib/api/cache";
 import type {
   QuizDetail,
   QuizListItem,
   QuizRead,
   QuizUpdateRequest,
 } from "@/features/quiz/api/types";
+
+type FetchOptions = { force?: boolean };
 
 type QuizStore = {
   list: QuizListItem[];
@@ -22,7 +25,9 @@ type QuizStore = {
   listLimit: number;
   listStatus: AsyncStatus;
   listError: string | null;
-  fetchList: (params?: QuizListParams) => Promise<void>;
+  listFetchedAt: number | null;
+  listLastKey: string | null;
+  fetchList: (params?: QuizListParams, options?: FetchOptions) => Promise<void>;
 
   detailById: Record<string, QuizRead>;
   detailStatus: AsyncStatus;
@@ -44,17 +49,23 @@ type QuizStore = {
   myQuizzes: QuizListItem[];
   myQuizzesStatus: AsyncStatus;
   myQuizzesError: string | null;
-  fetchMyQuizzes: (limit?: number) => Promise<void>;
+  myQuizzesFetchedAt: number | null;
+  myQuizzesLastKey: string | null;
+  fetchMyQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
 
   favoriteQuizzes: QuizListItem[];
   favoriteQuizzesStatus: AsyncStatus;
   favoriteQuizzesError: string | null;
-  fetchFavoriteQuizzes: (limit?: number) => Promise<void>;
+  favoriteQuizzesFetchedAt: number | null;
+  favoriteQuizzesLastKey: string | null;
+  fetchFavoriteQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
 
   missedQuizzes: QuizListItem[];
   missedQuizzesStatus: AsyncStatus;
   missedQuizzesError: string | null;
-  fetchMissedQuizzes: (limit?: number) => Promise<void>;
+  missedQuizzesFetchedAt: number | null;
+  missedQuizzesLastKey: string | null;
+  fetchMissedQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
 
   // マイページのカテゴリ分布グラフ用。「回答済み全件」を返すAPIが無いため、
   // corrected:true/falseの2回のfetchを結合して近似する(limitを超える回答履歴が
@@ -62,7 +73,9 @@ type QuizStore = {
   answeredQuizzes: QuizListItem[];
   answeredQuizzesStatus: AsyncStatus;
   answeredQuizzesError: string | null;
-  fetchAnsweredQuizzes: (limit?: number) => Promise<void>;
+  answeredQuizzesFetchedAt: number | null;
+  answeredQuizzesLastKey: string | null;
+  fetchAnsweredQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
 
   // サイドバーの「新着クイズ」用。サイドバーは/quizページ(独自にlist/fetchListを使う)にも
   // 同時に表示されるため、上のlist/listStatusを共用すると互いの結果を上書きしてしまう。
@@ -70,7 +83,9 @@ type QuizStore = {
   latestQuizzes: QuizListItem[];
   latestQuizzesStatus: AsyncStatus;
   latestQuizzesError: string | null;
-  fetchLatestQuizzes: (limit?: number) => Promise<void>;
+  latestQuizzesFetchedAt: number | null;
+  latestQuizzesLastKey: string | null;
+  fetchLatestQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
 };
 
 export const useQuizStore = create<QuizStore>((set, get) => ({
@@ -80,8 +95,13 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   listLimit: 0,
   listStatus: "idle",
   listError: null,
-  fetchList: async (params) => {
-    if (get().listStatus === "loading") return;
+  listFetchedAt: null,
+  listLastKey: null,
+  fetchList: async (params, options) => {
+    const key = JSON.stringify(params ?? {});
+    const state = get();
+    if (state.listStatus === "loading") return;
+    if (!options?.force && state.listStatus === "success" && state.listLastKey === key && isCacheFresh(state.listFetchedAt)) return;
     set({ listStatus: "loading", listError: null });
     try {
       const res = await fetchQuizzes(params);
@@ -91,6 +111,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
         listPage: res.page,
         listLimit: res.limit,
         listStatus: "success",
+        listFetchedAt: Date.now(),
+        listLastKey: key,
       });
     } catch (e) {
       set({ listStatus: "error", listError: e instanceof Error ? e.message : "取得に失敗しました" });
@@ -121,7 +143,15 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     set({ generateStatus: "loading", generateError: null });
     try {
       const generated = await fetchGenerateQuiz(body);
-      set({ generated, generateStatus: "success" });
+      // 新規クイズが一覧系に反映されるよう、関連スロットのキャッシュ鮮度を無効化する
+      // (即座には再フェッチしない。次にそれぞれの一覧を表示する時に確実に最新化される)
+      set({
+        generated,
+        generateStatus: "success",
+        listFetchedAt: null,
+        myQuizzesFetchedAt: null,
+        latestQuizzesFetchedAt: null,
+      });
       return true;
     } catch (e) {
       set({ generateStatus: "error", generateError: e instanceof Error ? e.message : "生成に失敗しました" });
@@ -148,6 +178,16 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       } catch {
         // このリフレッシュに失敗しても更新自体(PATCH)は成功しているので無視する
       }
+      // 編集内容(タイトル/カテゴリ等)が一覧系にも反映されるよう、キャッシュ鮮度を無効化する
+      // (即座には再フェッチしない。次にそれぞれの一覧を表示する時に確実に最新化される)
+      set({
+        listFetchedAt: null,
+        myQuizzesFetchedAt: null,
+        favoriteQuizzesFetchedAt: null,
+        missedQuizzesFetchedAt: null,
+        latestQuizzesFetchedAt: null,
+        answeredQuizzesFetchedAt: null,
+      });
       return true;
     } catch (e) {
       set({ updateStatus: "error", updateError: e instanceof Error ? e.message : "更新に失敗しました" });
@@ -158,12 +198,17 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   myQuizzes: [],
   myQuizzesStatus: "idle",
   myQuizzesError: null,
-  fetchMyQuizzes: async (limit) => {
-    if (get().myQuizzesStatus === "loading") return;
+  myQuizzesFetchedAt: null,
+  myQuizzesLastKey: null,
+  fetchMyQuizzes: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
+    if (state.myQuizzesStatus === "loading") return;
+    if (!options?.force && state.myQuizzesStatus === "success" && state.myQuizzesLastKey === key && isCacheFresh(state.myQuizzesFetchedAt)) return;
     set({ myQuizzesStatus: "loading", myQuizzesError: null });
     try {
       const res = await fetchQuizzes({ mine: true, limit });
-      set({ myQuizzes: res.items, myQuizzesStatus: "success" });
+      set({ myQuizzes: res.items, myQuizzesStatus: "success", myQuizzesFetchedAt: Date.now(), myQuizzesLastKey: key });
     } catch (e) {
       set({ myQuizzesStatus: "error", myQuizzesError: e instanceof Error ? e.message : "取得に失敗しました" });
     }
@@ -172,12 +217,22 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   favoriteQuizzes: [],
   favoriteQuizzesStatus: "idle",
   favoriteQuizzesError: null,
-  fetchFavoriteQuizzes: async (limit) => {
-    if (get().favoriteQuizzesStatus === "loading") return;
+  favoriteQuizzesFetchedAt: null,
+  favoriteQuizzesLastKey: null,
+  fetchFavoriteQuizzes: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
+    if (state.favoriteQuizzesStatus === "loading") return;
+    if (!options?.force && state.favoriteQuizzesStatus === "success" && state.favoriteQuizzesLastKey === key && isCacheFresh(state.favoriteQuizzesFetchedAt)) return;
     set({ favoriteQuizzesStatus: "loading", favoriteQuizzesError: null });
     try {
       const res = await fetchQuizzes({ favorite: true, limit });
-      set({ favoriteQuizzes: res.items, favoriteQuizzesStatus: "success" });
+      set({
+        favoriteQuizzes: res.items,
+        favoriteQuizzesStatus: "success",
+        favoriteQuizzesFetchedAt: Date.now(),
+        favoriteQuizzesLastKey: key,
+      });
     } catch (e) {
       set({
         favoriteQuizzesStatus: "error",
@@ -189,12 +244,22 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   missedQuizzes: [],
   missedQuizzesStatus: "idle",
   missedQuizzesError: null,
-  fetchMissedQuizzes: async (limit) => {
-    if (get().missedQuizzesStatus === "loading") return;
+  missedQuizzesFetchedAt: null,
+  missedQuizzesLastKey: null,
+  fetchMissedQuizzes: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
+    if (state.missedQuizzesStatus === "loading") return;
+    if (!options?.force && state.missedQuizzesStatus === "success" && state.missedQuizzesLastKey === key && isCacheFresh(state.missedQuizzesFetchedAt)) return;
     set({ missedQuizzesStatus: "loading", missedQuizzesError: null });
     try {
       const res = await fetchQuizzes({ corrected: false, limit });
-      set({ missedQuizzes: res.items, missedQuizzesStatus: "success" });
+      set({
+        missedQuizzes: res.items,
+        missedQuizzesStatus: "success",
+        missedQuizzesFetchedAt: Date.now(),
+        missedQuizzesLastKey: key,
+      });
     } catch (e) {
       set({
         missedQuizzesStatus: "error",
@@ -206,15 +271,25 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   answeredQuizzes: [],
   answeredQuizzesStatus: "idle",
   answeredQuizzesError: null,
-  fetchAnsweredQuizzes: async (limit) => {
-    if (get().answeredQuizzesStatus === "loading") return;
+  answeredQuizzesFetchedAt: null,
+  answeredQuizzesLastKey: null,
+  fetchAnsweredQuizzes: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
+    if (state.answeredQuizzesStatus === "loading") return;
+    if (!options?.force && state.answeredQuizzesStatus === "success" && state.answeredQuizzesLastKey === key && isCacheFresh(state.answeredQuizzesFetchedAt)) return;
     set({ answeredQuizzesStatus: "loading", answeredQuizzesError: null });
     try {
       const [correctedRes, missedRes] = await Promise.all([
         fetchQuizzes({ corrected: true, limit }),
         fetchQuizzes({ corrected: false, limit }),
       ]);
-      set({ answeredQuizzes: [...correctedRes.items, ...missedRes.items], answeredQuizzesStatus: "success" });
+      set({
+        answeredQuizzes: [...correctedRes.items, ...missedRes.items],
+        answeredQuizzesStatus: "success",
+        answeredQuizzesFetchedAt: Date.now(),
+        answeredQuizzesLastKey: key,
+      });
     } catch (e) {
       set({
         answeredQuizzesStatus: "error",
@@ -226,12 +301,22 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   latestQuizzes: [],
   latestQuizzesStatus: "idle",
   latestQuizzesError: null,
-  fetchLatestQuizzes: async (limit) => {
-    if (get().latestQuizzesStatus === "loading") return;
+  latestQuizzesFetchedAt: null,
+  latestQuizzesLastKey: null,
+  fetchLatestQuizzes: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
+    if (state.latestQuizzesStatus === "loading") return;
+    if (!options?.force && state.latestQuizzesStatus === "success" && state.latestQuizzesLastKey === key && isCacheFresh(state.latestQuizzesFetchedAt)) return;
     set({ latestQuizzesStatus: "loading", latestQuizzesError: null });
     try {
       const res = await fetchQuizzes({ limit });
-      set({ latestQuizzes: res.items, latestQuizzesStatus: "success" });
+      set({
+        latestQuizzes: res.items,
+        latestQuizzesStatus: "success",
+        latestQuizzesFetchedAt: Date.now(),
+        latestQuizzesLastKey: key,
+      });
     } catch (e) {
       set({
         latestQuizzesStatus: "error",

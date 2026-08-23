@@ -1,6 +1,6 @@
 "use client";
 
-import { H3, XStack } from "tamagui";
+import { Image, XStack } from "tamagui";
 import { MenuToggleButton } from "@/components/ui/primitives/MenuToggleButton";
 import { ThemeToggleButton } from "@/components/ui/primitives/ThemeToggleButton";
 import { HEADER_HEIGHT } from "./layout-constants";
@@ -27,14 +27,14 @@ export function Header() {
       backgroundImage="$headerFooterGradient"
     >
       <MenuToggleButton />
-      <H3
-        flexShrink={1}
-        minWidth={0}
-        fontSize="$10"
-        color="green"
-      >
-        QUAIz
-      </H3>
+      <Image
+        src="/logo.svg"
+        alt="QUAIz"
+        height={100}
+        width={240}
+        objectFit="cover"
+        filter="drop-shadow(0px 0px 5px rgba(255,255,255,0.85))"
+      />
       <XStack gap="$2" alignItems="center">
         <ThemeToggleButton />
       </XStack>

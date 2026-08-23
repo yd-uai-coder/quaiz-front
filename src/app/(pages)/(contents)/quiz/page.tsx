@@ -136,7 +136,10 @@ function QuizListPageContent() {
             getRowKey={(row) => row.id}
             onItemClick={(row) => router.push(`/quiz/${row.id}`)}
             rowMenu={(row) => (
-              <QuizRowMenu row={row} onDeleted={() => useQuizStore.getState().fetchList({ limit: 100 })} />
+              <QuizRowMenu
+                row={row}
+                onDeleted={() => useQuizStore.getState().fetchList({ limit: 100 }, { force: true })}
+              />
             )}
           />
           {/* 2ページ以上ある場合のみページネーション表示 */}

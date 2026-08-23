@@ -40,11 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# sqlite (local dev/test database files, not the drizzle/ migrations themselves)
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
 
 # claude code (local-only agent permission settings; team-shared config would use settings.json instead)
 .claude/settings.local.json

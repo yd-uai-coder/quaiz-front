@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%">
+  <defs>
+    <!-- Main Green to Blue Gradient (60% Green / 30% Blue) -->
+    <linearGradient id="greenToBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="65%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Blue Gradient for AI Accent -->
+    <linearGradient id="aiBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <!-- Vibrant Orange Accent (10%) -->
+    <linearGradient id="orangeAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C00" />
+      <stop offset="100%" stop-color="#FF5500" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Mark (Icon) -->
+  <g transform="translate(10, 10)">
+    <path d="M 50,15 A 35,35 0 1,1 25,75 A 35,35 0 0,1 50,15 Z" fill="none" stroke="url(#greenToBlue)" stroke-width="10" stroke-linecap="round" />
+    <path d="M 60,60 L 85,85" stroke="#0284C7" stroke-width="10" stroke-linecap="round" />
+    <path d="M 50,30 Q 50,45 35,45 Q 50,45 50,60 Q 50,45 65,45 Q 50,45 50,30 Z" fill="url(#greenToBlue)" />
+    <path d="M 68,25 Q 68,32 61,32 Q 68,32 68,39 Q 68,32 75,32 Q 68,32 68,25 Z" fill="url(#orangeAccent)" />
+  </g>
+
+  <!-- Typography: QUAIz -->
+  <text x="120" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="64" fill="#1E293B" letter-spacing="-1">QU</text>
+  <text x="218" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="64" fill="url(#aiBlueGrad)" letter-spacing="-1">AI</text>
+  <path d="M 252,18 Q 252,26 244,26 Q 252,26 252,34 Q 252,26 260,26 Q 252,26 252,18 Z" fill="url(#orangeAccent)" />
+  <text x="285" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="64" fill="#1E293B" letter-spacing="-1">z</text>
+
+  <!-- Tagline -->
+  <text x="122" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="13" fill="#64748B" letter-spacing="2">AI-POWERED QUIZ GENERATOR</text>
+</svg>

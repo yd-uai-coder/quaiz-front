@@ -6,14 +6,26 @@ import { DataTable } from "@/components/ui/data/DataTable";
 import type { DataFilterFieldConfig } from "@/components/ui/data/DataFilter";
 import type { DataSortFieldConfig } from "@/components/ui/data/DataSort";
 import type { LayoutTableColumn } from "@/components/ui/layout-blocks/LayoutTable";
-import type { ShopCategory, ShopColor, ShopProductVariant, ShopSize } from "@/db/schema";
+
+// 商品バリアント一覧・絞り込み用の型。データ取得元は呼び出し側に委ねる(propsで受け取るのみ)。
+type ShopCategory = { id: number; name: string };
+type ShopColor = { id: number; name: string };
+type ShopSize = { id: number; name: string };
+type ShopProductVariant = {
+  商品名: string;
+  説明: string;
+  値段: number;
+  カテゴリ: string;
+  色: string;
+  サイズ: string;
+};
 
 // 数値を「¥」区切り付きの価格表記に変換する
 function formatPrice(price: number) {
   return `¥${price.toLocaleString()}`;
 }
 
-// DBにはimage列が無いため、全行共通の固定ダミー画像を表示する(ユーザー指定のURL)。
+// 画像を持たないデータ想定のため、全行共通の固定ダミー画像を表示する(ユーザー指定のURL)。
 const DUMMY_VARIANT_IMAGE_URL = "https://dummyimage.com/400x400/b3e687/ffffff.jpg&text=Sample";
 
 const VARIANT_COLUMNS: LayoutTableColumn<ShopProductVariant>[] = [

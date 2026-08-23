@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { fetchKeywordRanking, fetchKeywords } from "@/features/quiz/api/quizzes";
 import type { AsyncStatus } from "@/lib/api/types";
+import { isCacheFresh } from "@/lib/api/cache";
 import type { KeywordRanking, KeywordRead } from "@/features/quiz/api/types";
 
 type KeywordStore = {
@@ -12,7 +13,9 @@ type KeywordStore = {
   ranking: KeywordRanking[];
   rankingStatus: AsyncStatus;
   rankingError: string | null;
-  fetchRanking: (limit?: number) => Promise<void>;
+  rankingFetchedAt: number | null;
+  rankingLastKey: string | null;
+  fetchRanking: (limit?: number, options?: { force?: boolean }) => Promise<void>;
 };
 
 export const useKeywordStore = create<KeywordStore>((set, get) => ({
@@ -35,14 +38,19 @@ export const useKeywordStore = create<KeywordStore>((set, get) => ({
   ranking: [],
   rankingStatus: "idle",
   rankingError: null,
+  rankingFetchedAt: null,
+  rankingLastKey: null,
   // 人気キーワードランキングを取得する
-  fetchRanking: async (limit) => {
+  fetchRanking: async (limit, options) => {
+    const key = String(limit ?? "");
+    const state = get();
     // 取得中なら重複実行しない
-    if (get().rankingStatus === "loading") return;
+    if (state.rankingStatus === "loading") return;
+    if (!options?.force && state.rankingStatus === "success" && state.rankingLastKey === key && isCacheFresh(state.rankingFetchedAt)) return;
     set({ rankingStatus: "loading", rankingError: null });
     try {
       const ranking = await fetchKeywordRanking(limit);
-      set({ ranking, rankingStatus: "success" });
+      set({ ranking, rankingStatus: "success", rankingFetchedAt: Date.now(), rankingLastKey: key });
     } catch (e) {
       set({ rankingStatus: "error", rankingError: e instanceof Error ? e.message : "取得に失敗しました" });
     }

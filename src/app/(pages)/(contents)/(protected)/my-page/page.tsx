@@ -46,7 +46,9 @@ export default function MyPage() {
             itemConfig={QUIZ_LIST_ITEMS_CONFIG}
             getRowKey={(row) => row.id}
             onItemClick={goToQuiz}
-            rowMenu={(row) => <QuizRowMenu row={row} onDeleted={() => fetchMyQuizzes(SECTION_LIMIT)} />}
+            rowMenu={(row) => (
+              <QuizRowMenu row={row} onDeleted={() => fetchMyQuizzes(SECTION_LIMIT, { force: true })} />
+            )}
           />
         )}
       </StyledCard>
@@ -67,7 +69,7 @@ export default function MyPage() {
               getRowKey={(row) => row.id}
               onItemClick={goToQuiz}
               rowMenu={(row) => (
-                <QuizRowMenu row={row} onDeleted={() => fetchFavoriteQuizzes(SECTION_LIMIT)} />
+                <QuizRowMenu row={row} onDeleted={() => fetchFavoriteQuizzes(SECTION_LIMIT, { force: true })} />
               )}
             />
           )}
@@ -89,7 +91,7 @@ export default function MyPage() {
                 getRowKey={(row) => row.id}
                 onItemClick={goToQuiz}
                 rowMenu={(row) => (
-                  <QuizRowMenu row={row} onDeleted={() => fetchMissedQuizzes(SECTION_LIMIT)} />
+                  <QuizRowMenu row={row} onDeleted={() => fetchMissedQuizzes(SECTION_LIMIT, { force: true })} />
                 )}
               />
             )}

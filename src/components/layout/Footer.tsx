@@ -25,7 +25,8 @@ export function Footer() {
         href={GITHUB_REPO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        color="$color11"
+        color="white"
+        size="$6"
         textDecorationLine="underline"
       >
         github

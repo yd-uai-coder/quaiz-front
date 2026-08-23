@@ -14,7 +14,7 @@ import { useCategoryRanking } from "@/features/quiz/hooks/useCategoryRanking";
 import { useKeywordRanking } from "@/features/quiz/hooks/useKeywordRanking";
 import { GuardedLink } from "@/features/auth/components/GuardedLink";
 
-const HERO_IMAGE = "https://dummyimage.com/1200x800/b3e687/ffffff&text=Next.js_Tamagui";
+const HERO_IMAGE = "/favicon.svg";
 
 const RANKING_LIMIT = 4;
 
@@ -76,7 +76,7 @@ export default function Home() {
         imageAlt="Next.js + Tamagui Templates"
         imageOverlay={IntroduceContents()}
         overlayColor="white"
-        overlayOpacity={0.5}
+        overlayOpacity={0.75}
         >
         <YStack gap="$3">
           <H1 theme="blue" color="$headerFooterGradient">『QUAIz』とは</H1>
