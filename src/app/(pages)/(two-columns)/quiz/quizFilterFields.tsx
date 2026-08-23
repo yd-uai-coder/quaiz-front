@@ -11,9 +11,9 @@ import {
   type DataFilterMultipleFieldConfig,
 } from "@/components/ui/data/DataFilterMultiple";
 import type { QuizRow } from "@/features/quiz/components/QuizListItemsConfig";
-import { useCategories } from "@/lib/hooks/useCategories";
-import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
-import { useKeywords } from "@/lib/hooks/useKeywords";
+import { useCategories } from "@/features/quiz/hooks/useCategories";
+import { useDifficultyLevels } from "@/features/quiz/hooks/useDifficultyLevels";
+import { useKeywords } from "@/features/quiz/hooks/useKeywords";
 
 // カテゴリ用Selectの「すべて」を表す値。空文字列だとTamagui/Radixの内部的な
 // 「未選択」扱いと衝突しうるため、明示的なsentinel値にしている。

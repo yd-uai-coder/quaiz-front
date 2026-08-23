@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 // マウント完了後にのみchildrenを描画しハイドレーション不一致を防ぐ
 export function ClientOnly({ children }: { children: ReactNode }) {

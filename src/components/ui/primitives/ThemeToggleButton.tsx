@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { Button } from "tamagui";
 import { useThemeSetting } from "@tamagui/next-theme";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 // ライト/ダークテーマを切り替える丸ボタン
 export function ThemeToggleButton() {

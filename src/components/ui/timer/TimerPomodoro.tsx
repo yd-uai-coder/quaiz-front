@@ -10,7 +10,7 @@ import { TimerLabel } from "@/components/ui/primitives/TimerLabel";
 import { TimerValue } from "@/components/ui/primitives/TimerValue";
 import { TimerSetter } from "@/components/ui/timer/TimerSetter";
 import { TimerTrigger } from "@/components/ui/timer/TimerTrigger";
-import { useInterval } from "@/lib/hooks/useInterval";
+import { useInterval } from "@/hooks/useInterval";
 
 type Phase = "work" | "break";
 

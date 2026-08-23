@@ -7,7 +7,7 @@ import { TimerSetter } from "@/components/ui/timer/TimerSetter";
 import { TimerTrigger } from "@/components/ui/timer/TimerTrigger";
 import { YStack } from 'tamagui';
 import { useState } from 'react';
-import { useInterval } from '@/lib/hooks/useInterval';
+import { useInterval } from '@/hooks/useInterval';
 
 
 // 単一のカウントダウンタイマーを表示・操作するコンポーネント

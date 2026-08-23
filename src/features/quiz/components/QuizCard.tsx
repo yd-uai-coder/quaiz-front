@@ -10,7 +10,7 @@ import { LoginRequiredDialog } from "@/features/auth/components/LoginRequiredDia
 import { ApiError } from "@/lib/api/client";
 import { fetchSubmitAttempt } from "@/features/quiz/api/quizzes";
 import type { QuizAttemptResult, QuizOptionRead } from "@/features/quiz/api/types";
-import { useAuthStore } from "@/lib/stores/auth-store";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
 
 export type QuizCardProps = {
   quizId: string;

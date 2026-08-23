@@ -7,9 +7,9 @@ import { GuardedLink } from "@/features/auth/components/GuardedLink";
 import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import { QUIZ_LIST_ITEMS_CONFIG } from "@/features/quiz/components/QuizListItemsConfig";
 import { ListCard } from "@/components/ui/data/ListCard";
-import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
-import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
-import { useLatestQuizzes } from "@/lib/hooks/useLatestQuizzes";
+import { useCategoryRanking } from "@/features/quiz/hooks/useCategoryRanking";
+import { useKeywordRanking } from "@/features/quiz/hooks/useKeywordRanking";
+import { useLatestQuizzes } from "@/features/quiz/hooks/useLatestQuizzes";
 import { StyledCard } from "@/components/ui/primitives/StyledCard";
 
 const RANKING_LIMIT = 4;

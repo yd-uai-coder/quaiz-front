@@ -1,7 +1,7 @@
 "use client";
 
-import { useAutoFetch } from "@/lib/hooks/useAutoFetch";
-import { useCategoryStore } from "@/lib/stores/category-store";
+import { useAutoFetch } from "@/hooks/useAutoFetch";
+import { useCategoryStore } from "@/features/quiz/stores/category-store";
 
 // カテゴリー一覧を取得する
 export function useCategories() {

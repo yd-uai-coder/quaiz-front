@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, Text, XStack, YStack } from "tamagui";
-import { useCalendarGrid } from "@/lib/hooks/useCalendarGrid";
+import { useCalendarGrid } from "@/hooks/useCalendarGrid";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 

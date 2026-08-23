@@ -9,9 +9,9 @@ import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import { ListCard } from "@/components/ui/data/ListCard";
 import { Column } from "@/components/ui/primitives/Column";
 import { QUIZ_LIST_ITEMS_CONFIG } from "@/features/quiz/components/QuizListItemsConfig";
-import { useQuizzes } from "@/lib/hooks/useQuizzes";
-import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
-import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
+import { useQuizzes } from "@/features/quiz/hooks/useQuizzes";
+import { useCategoryRanking } from "@/features/quiz/hooks/useCategoryRanking";
+import { useKeywordRanking } from "@/features/quiz/hooks/useKeywordRanking";
 import { GuardedLink } from "@/features/auth/components/GuardedLink";
 
 const HERO_IMAGE = "https://dummyimage.com/1200x800/b3e687/ffffff&text=Next.js_Tamagui";

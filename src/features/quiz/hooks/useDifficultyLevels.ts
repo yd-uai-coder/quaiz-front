@@ -1,7 +1,7 @@
 "use client";
 
-import { useAutoFetch } from "@/lib/hooks/useAutoFetch";
-import { useDifficultyLevelStore } from "@/lib/stores/difficulty-level-store";
+import { useAutoFetch } from "@/hooks/useAutoFetch";
+import { useDifficultyLevelStore } from "@/features/quiz/stores/difficulty-level-store";
 
 // 難易度レベル一覧を取得する
 export function useDifficultyLevels() {

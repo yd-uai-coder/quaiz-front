@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 import type { PieSlice } from "@/components/ui/charts/PieChart";
 
 const ANSWERED_QUIZZES_LIMIT = 100;

@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { Text } from "tamagui";
-import { useAuthStore } from "@/lib/stores/auth-store";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
 import { useMenuStore } from "@/components/layout/menu-store";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useHasMounted } from "@/hooks/useHasMounted";
 import { GuardedLink } from "@/features/auth/components/GuardedLink";
 import styles from "@/components/layout/Menu.module.css";
 

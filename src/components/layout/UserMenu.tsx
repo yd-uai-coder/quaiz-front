@@ -4,9 +4,9 @@ import { User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, Menu, Text, YStack } from "tamagui";
-import { useAuthStore } from "@/lib/stores/auth-store";
-import { useUserProfile } from "@/lib/hooks/useUserProfile";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useUserProfile } from "@/features/auth/hooks/useUserProfile";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 // ログイン状態に応じてログインリンクかユーザーメニューを表示する
 export function UserMenu() {

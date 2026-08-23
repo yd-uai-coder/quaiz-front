@@ -14,8 +14,8 @@ import InputEmail from "@/components/ui/form/InputEmail";
 import InputPassword from "@/components/ui/form/InputPassword";
 import { applyRules, requiredText, validEmail, fieldsMatch, fieldsNotEqual } from "@/lib/schemas/validation-rules";
 import { fetchRegister } from "@/features/auth/api/auth";
-import { useAuthStore } from "@/lib/stores/auth-store";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 const registerSchema = applyRules(
   z.object({

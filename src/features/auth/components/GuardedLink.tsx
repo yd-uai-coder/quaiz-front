@@ -2,8 +2,8 @@
 
 import { useState, type ComponentProps } from "react";
 import Link from "next/link";
-import { useAuthStore } from "@/lib/stores/auth-store";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useHasMounted } from "@/hooks/useHasMounted";
 import { LoginRequiredDialog } from "@/features/auth/components/LoginRequiredDialog";
 
 // 未ログインでは遷移させたくない保護対象パスか判定する

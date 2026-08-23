@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/lib/stores/auth-store";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 

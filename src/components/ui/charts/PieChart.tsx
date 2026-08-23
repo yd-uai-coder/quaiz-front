@@ -3,7 +3,7 @@
 import { Text, XStack, YStack } from "tamagui";
 import { blue, blueDark, green, greenDark, orange, orangeDark } from "@tamagui/colors";
 import { useThemeSetting } from "@tamagui/next-theme";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 export type PieSlice = { label: string; value: number };
 

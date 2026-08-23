@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useHasMounted } from "@/hooks/useHasMounted";
 
 // Fisher-Yatesアルゴリズムで配列をシャッフルする
 function shuffle<T>(items: T[]): T[] {

@@ -12,7 +12,7 @@ import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import InputEmail from "@/components/ui/form/InputEmail";
 import InputPassword from "@/components/ui/form/InputPassword";
 import { applyRules, requiredText, validEmail } from "@/lib/schemas/validation-rules";
-import { useAuthStore } from "@/lib/stores/auth-store";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
 
 const loginSchema = z.object({
   email: applyRules(z.string(), requiredText("メールアドレス"), validEmail("メールアドレス")),

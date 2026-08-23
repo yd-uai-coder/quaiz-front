@@ -6,7 +6,7 @@ import type { SizeTokens } from "tamagui";
 import { Button, Label, Popover, Text, Theme, XStack, YStack } from "tamagui";
 import { STATUS_THEME } from "@/components/ui/form/formStatus";
 import type { FormStatus } from "@/components/ui/form/formStatus";
-import { parseDateString, useCalendarGrid } from "@/lib/hooks/useCalendarGrid";
+import { parseDateString, useCalendarGrid } from "@/hooks/useCalendarGrid";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 

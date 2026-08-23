@@ -1,7 +1,7 @@
 "use client";
 
-import { useAutoFetch } from "@/lib/hooks/useAutoFetch";
-import { useKeywordStore } from "@/lib/stores/keyword-store";
+import { useAutoFetch } from "@/hooks/useAutoFetch";
+import { useKeywordStore } from "@/features/quiz/stores/keyword-store";
 
 // キーワード一覧を取得する
 export function useKeywords() {

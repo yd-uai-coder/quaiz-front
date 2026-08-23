@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { H1, Text, YStack } from "tamagui";
-import { useInterval } from "@/lib/hooks/useInterval";
+import { useInterval } from "@/hooks/useInterval";
 
 const REDIRECT_SECONDS = 4;
 

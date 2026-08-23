@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { fetchLogin, fetchLogout } from "@/features/auth/api/auth";
 import type { AsyncStatus } from "@/lib/api/types";
-import { useUserStore } from "@/lib/stores/user-store";
+import { useUserStore } from "@/features/auth/stores/user-store";
 
 type AuthStore = {
   accessToken: string | null;

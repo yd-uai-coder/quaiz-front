@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 
 // 指定IDのクイズ詳細を取得する
 export function useQuiz(id: string) {

@@ -1,13 +1,13 @@
 "use client";
 
 import { Text, XStack, YStack } from "tamagui";
-import { useCategories } from "@/lib/hooks/useCategories";
-import { useKeywords } from "@/lib/hooks/useKeywords";
-import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
-import { useQuizzes } from "@/lib/hooks/useQuizzes";
-import { useQuiz } from "@/lib/hooks/useQuiz";
-import { useUserProfile } from "@/lib/hooks/useUserProfile";
-import { useUserSummary } from "@/lib/hooks/useUserSummary";
+import { useCategories } from "@/features/quiz/hooks/useCategories";
+import { useKeywords } from "@/features/quiz/hooks/useKeywords";
+import { useDifficultyLevels } from "@/features/quiz/hooks/useDifficultyLevels";
+import { useQuizzes } from "@/features/quiz/hooks/useQuizzes";
+import { useQuiz } from "@/features/quiz/hooks/useQuiz";
+import { useUserProfile } from "@/features/auth/hooks/useUserProfile";
+import { useUserSummary } from "@/features/auth/hooks/useUserSummary";
 import type { AsyncStatus } from "@/lib/api/types";
 
 const STATUS_LABEL: Record<AsyncStatus, string> = {

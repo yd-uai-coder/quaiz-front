@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { useAuthStore } from "@/lib/stores/auth-store";
-import { useHasMounted } from "@/lib/hooks/useHasMounted";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useHasMounted } from "@/hooks/useHasMounted";
 import { LoginRequiredDialog } from "@/features/auth/components/LoginRequiredDialog";
 
 // 未ログイン時にログイン必須ダイアログを表示し保護ページを隠す

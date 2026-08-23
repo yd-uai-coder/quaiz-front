@@ -11,7 +11,7 @@ import type { DataSortFieldConfig, DataSortValue } from "@/components/ui/data/Da
 import { DataPagination } from "@/components/ui/data/DataPagination";
 import { LayoutTable } from "@/components/ui/layout-blocks/LayoutTable";
 import type { LayoutTableColumn } from "@/components/ui/layout-blocks/LayoutTable";
-import { useFilterSortPagination } from "@/lib/hooks/useFilterSortPagination";
+import { useFilterSortPagination } from "@/hooks/useFilterSortPagination";
 
 export type DataTableProps<T extends Record<string, ReactNode>> = {
   data: T[];

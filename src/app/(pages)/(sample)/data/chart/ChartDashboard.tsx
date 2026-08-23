@@ -10,8 +10,8 @@ import { Column } from "@/components/ui/primitives/Column";
 import { Breadcrumb } from "@/components/ui/primitives/Breadcrumb";
 import SelectGroupWithLabel from "@/components/ui/form/SelectGroupWithLabel";
 import type { ShopMonthlyOrderSummary, ShopMonthlyTarget } from "@/db/schema";
-import { useCascadingSelection } from "@/lib/hooks/useCascadingSelection";
-import { useTrailingWindow } from "@/lib/hooks/useTrailingWindow";
+import { useCascadingSelection } from "@/hooks/useCascadingSelection";
+import { useTrailingWindow } from "@/hooks/useTrailingWindow";
 
 function pad2(n: number) {
   return String(n).padStart(2, "0");

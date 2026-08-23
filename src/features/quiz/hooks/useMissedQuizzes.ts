@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 
 // 間違えたクイズ一覧を取得する
 export function useMissedQuizzes(limit?: number) {

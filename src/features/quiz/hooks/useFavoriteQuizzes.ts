@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 
 // お気に入り登録したクイズ一覧を取得する
 export function useFavoriteQuizzes(limit?: number) {

@@ -13,8 +13,8 @@ import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import { StyledInput } from "@/components/ui/primitives/StyledInput";
 import { RadioGroupItem } from "@/components/ui/primitives/RadioGroupItem";
 import { applyRules, requiredText, requiredSelection } from "@/lib/schemas/validation-rules";
-import { useQuiz } from "@/lib/hooks/useQuiz";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuiz } from "@/features/quiz/hooks/useQuiz";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 
 const ANSWER_RADIO_COLUMN_WIDTH = 40;
 

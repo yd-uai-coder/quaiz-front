@@ -10,11 +10,11 @@ import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import { QuizCard } from "@/features/quiz/components/QuizCard";
 import { QuizGenerateSuggest } from "@/features/quiz/components/QuizGenerateSuggest";
-import { useCategories } from "@/lib/hooks/useCategories";
-import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
-import { useKeywords } from "@/lib/hooks/useKeywords";
-import { useShuffle } from "@/lib/hooks/useShuffle";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useCategories } from "@/features/quiz/hooks/useCategories";
+import { useDifficultyLevels } from "@/features/quiz/hooks/useDifficultyLevels";
+import { useKeywords } from "@/features/quiz/hooks/useKeywords";
+import { useShuffle } from "@/hooks/useShuffle";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 import { applyRules, maxSelected, requiredSelection } from "@/lib/schemas/validation-rules";
 
 const generateSchema = z.object({

@@ -8,10 +8,10 @@ import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import { Column } from "@/components/ui/primitives/Column";
 import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/features/quiz/components/QuizListItemsConfig";
 import { QuizRowMenu } from "@/features/quiz/components/QuizRowMenu";
-import { useMyQuizzes } from "@/lib/hooks/useMyQuizzes";
-import { useFavoriteQuizzes } from "@/lib/hooks/useFavoriteQuizzes";
-import { useMissedQuizzes } from "@/lib/hooks/useMissedQuizzes";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useMyQuizzes } from "@/features/quiz/hooks/useMyQuizzes";
+import { useFavoriteQuizzes } from "@/features/quiz/hooks/useFavoriteQuizzes";
+import { useMissedQuizzes } from "@/features/quiz/hooks/useMissedQuizzes";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 
 const SECTION_LIMIT = 5;
 

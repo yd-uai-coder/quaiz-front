@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useCategoryStore } from "@/lib/stores/category-store";
+import { useCategoryStore } from "@/features/quiz/stores/category-store";
 
 // 人気カテゴリーランキングを取得する
 export function useCategoryRanking(limit?: number) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useQuizStore } from "@/lib/stores/quiz-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
 import type { QuizListParams } from "@/features/quiz/api/quizzes";
 
 // 条件付きでクイズ一覧を取得する

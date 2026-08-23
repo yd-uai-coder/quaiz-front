@@ -4,7 +4,7 @@ import type { DragEvent, ReactNode } from "react";
 import { Children, isValidElement, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, XStack, YStack } from "tamagui";
-import { useInfiniteCarousel } from "@/lib/hooks/useInfiniteCarousel";
+import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 
 const DEFAULT_TRANSITION_DURATION_MS = 500;
 // 複数件が同時に(チラ見せ含め)見えている場合にのみ、隣接コンテンツ間に持たせる隙間。

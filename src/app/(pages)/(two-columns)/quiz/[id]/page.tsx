@@ -5,8 +5,8 @@ import { Text } from "tamagui";
 import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { QuizCard } from "@/features/quiz/components/QuizCard";
-import { useQuiz } from "@/lib/hooks/useQuiz";
-import { useShuffle } from "@/lib/hooks/useShuffle";
+import { useQuiz } from "@/features/quiz/hooks/useQuiz";
+import { useShuffle } from "@/hooks/useShuffle";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();

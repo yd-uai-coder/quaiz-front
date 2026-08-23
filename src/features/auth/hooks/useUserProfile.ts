@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { useAuthStore } from "@/lib/stores/auth-store";
-import { useUserStore } from "@/lib/stores/user-store";
+import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useUserStore } from "@/features/auth/stores/user-store";
 
 // 認証済みユーザーのプロフィールを取得する
 export function useUserProfile() {
