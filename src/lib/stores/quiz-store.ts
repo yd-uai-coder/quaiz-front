@@ -6,14 +6,14 @@ import {
   fetchUpdateQuiz,
   type QuizGenerateRequest,
   type QuizListParams,
-} from "@/lib/api/endpoints";
+} from "@/features/quiz/api/quizzes";
+import type { AsyncStatus } from "@/lib/api/types";
 import type {
-  AsyncStatus,
   QuizDetail,
   QuizListItem,
   QuizRead,
   QuizUpdateRequest,
-} from "@/lib/api/types";
+} from "@/features/quiz/api/types";
 
 type QuizStore = {
   list: QuizListItem[];

@@ -2,7 +2,7 @@
 
 import { Separator, Text, XStack, YStack } from "tamagui";
 import type { LayoutListItemConfig } from "@/components/ui/layout-blocks/LayoutList";
-import type { QuizListItem } from "@/lib/api/types";
+import type { QuizListItem } from "@/features/quiz/api/types";
 
 export type QuizRow = QuizListItem;
 

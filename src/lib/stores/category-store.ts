@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { fetchCategories, fetchCategoryRanking } from "@/lib/api/endpoints";
-import type { AsyncStatus, CategoryRanking, CategoryRead } from "@/lib/api/types";
+import { fetchCategories, fetchCategoryRanking } from "@/features/quiz/api/quizzes";
+import type { AsyncStatus } from "@/lib/api/types";
+import type { CategoryRanking, CategoryRead } from "@/features/quiz/api/types";
 
 type CategoryStore = {
   items: CategoryRead[];

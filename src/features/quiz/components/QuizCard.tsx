@@ -8,8 +8,8 @@ import { DialogContentAnswer } from "@/features/quiz/components/DialogContentAns
 import { FavoriteConfirmDialog } from "@/features/quiz/components/FavoriteConfirmDialog";
 import { LoginRequiredDialog } from "@/features/auth/components/LoginRequiredDialog";
 import { ApiError } from "@/lib/api/client";
-import { fetchSubmitAttempt } from "@/lib/api/endpoints";
-import type { QuizAttemptResult, QuizOptionRead } from "@/lib/api/types";
+import { fetchSubmitAttempt } from "@/features/quiz/api/quizzes";
+import type { QuizAttemptResult, QuizOptionRead } from "@/features/quiz/api/types";
 import { useAuthStore } from "@/lib/stores/auth-store";
 
 export type QuizCardProps = {

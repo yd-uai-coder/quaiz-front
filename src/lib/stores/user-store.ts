@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { fetchUserProfile, fetchUserSummary } from "@/lib/api/endpoints";
-import type { AsyncStatus, UserRead, UserSummary } from "@/lib/api/types";
+import { fetchUserProfile, fetchUserSummary } from "@/features/auth/api/auth";
+import type { AsyncStatus } from "@/lib/api/types";
+import type { UserRead, UserSummary } from "@/features/auth/api/types";
 
 type UserStore = {
   profile: UserRead | null;

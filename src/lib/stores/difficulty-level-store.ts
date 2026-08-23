@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { fetchDifficultyLevels } from "@/lib/api/endpoints";
-import type { AsyncStatus, DifficultyLevelRead } from "@/lib/api/types";
+import { fetchDifficultyLevels } from "@/features/quiz/api/quizzes";
+import type { AsyncStatus } from "@/lib/api/types";
+import type { DifficultyLevelRead } from "@/features/quiz/api/types";
 
 type DifficultyLevelStore = {
   items: DifficultyLevelRead[];

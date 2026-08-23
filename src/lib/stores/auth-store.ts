@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { fetchLogin, fetchLogout } from "@/lib/api/endpoints";
+import { fetchLogin, fetchLogout } from "@/features/auth/api/auth";
 import type { AsyncStatus } from "@/lib/api/types";
 import { useUserStore } from "@/lib/stores/user-store";
 

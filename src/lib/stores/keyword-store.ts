@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { fetchKeywordRanking, fetchKeywords } from "@/lib/api/endpoints";
-import type { AsyncStatus, KeywordRanking, KeywordRead } from "@/lib/api/types";
+import { fetchKeywordRanking, fetchKeywords } from "@/features/quiz/api/quizzes";
+import type { AsyncStatus } from "@/lib/api/types";
+import type { KeywordRanking, KeywordRead } from "@/features/quiz/api/types";
 
 type KeywordStore = {
   items: KeywordRead[];
