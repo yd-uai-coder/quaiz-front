@@ -1,5 +1,5 @@
 
-import { QuizSidebar } from "@/components/quiz/quiz/QuizSidebar";
+import { QuizSidebar } from "@/features/quiz/components/QuizSidebar";
 
 
 // 2カラムレイアウトのサイドバー内容を差し替え可能にする薄いラッパー

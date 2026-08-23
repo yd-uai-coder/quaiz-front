@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { H3, Text, Group, Separator } from "tamagui";
 import { StyledButton } from "@/components/ui/primitives/StyledButton";
-import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
+import { GuardedLink } from "@/features/auth/components/GuardedLink";
 import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
-import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/quiz/quiz/QuizListItemsConfig";
+import { QUIZ_LIST_ITEMS_CONFIG } from "@/features/quiz/components/QuizListItemsConfig";
 import { ListCard } from "@/components/ui/data/ListCard";
 import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
 import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";

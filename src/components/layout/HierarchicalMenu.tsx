@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { Accordion, Square, Text, YStack } from "tamagui";
 import { useMenuStore } from "@/components/layout/menu-store";
 import { MENU_TREE } from "@/lib/menu-tree";
-import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
+import { GuardedLink } from "@/features/auth/components/GuardedLink";
 import { UserMenuGroup } from "@/components/layout/UserMenuGroup";
 import styles from "@/components/layout/Menu.module.css";
 

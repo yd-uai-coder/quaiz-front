@@ -14,12 +14,12 @@ import { DataPagination } from "@/components/ui/data/DataPagination";
 import { useFilterSortPagination } from "@/lib/hooks/useFilterSortPagination";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useQuizStore } from "@/lib/stores/quiz-store";
-import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
+import { QUIZ_LIST_ITEMS_CONFIG, type QuizRow } from "@/features/quiz/components/QuizListItemsConfig";
 import { QUIZ_FILTER_FIELDS } from "./quizFilterFields";
 import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { ButtonWithSheet } from "@/components/ui/layout-blocks/ButtonWithSheet";
-import { QuizRowMenu } from "@/components/quiz/quiz/QuizRowMenu";
+import { QuizRowMenu } from "@/features/quiz/components/QuizRowMenu";
 
 type QuizSortValue = "newest" | "oldest";
 

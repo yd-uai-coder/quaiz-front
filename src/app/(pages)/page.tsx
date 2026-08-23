@@ -8,11 +8,11 @@ import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import { LayoutList } from "@/components/ui/layout-blocks/LayoutList";
 import { ListCard } from "@/components/ui/data/ListCard";
 import { Column } from "@/components/ui/primitives/Column";
-import { QUIZ_LIST_ITEMS_CONFIG } from "@/components/quiz/quiz/QuizListItemsConfig";
+import { QUIZ_LIST_ITEMS_CONFIG } from "@/features/quiz/components/QuizListItemsConfig";
 import { useQuizzes } from "@/lib/hooks/useQuizzes";
 import { useCategoryRanking } from "@/lib/hooks/useCategoryRanking";
 import { useKeywordRanking } from "@/lib/hooks/useKeywordRanking";
-import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
+import { GuardedLink } from "@/features/auth/components/GuardedLink";
 
 const HERO_IMAGE = "https://dummyimage.com/1200x800/b3e687/ffffff&text=Next.js_Tamagui";
 

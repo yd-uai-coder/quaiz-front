@@ -10,7 +10,7 @@ import {
   defineDataFilterMultipleField,
   type DataFilterMultipleFieldConfig,
 } from "@/components/ui/data/DataFilterMultiple";
-import type { QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
+import type { QuizRow } from "@/features/quiz/components/QuizListItemsConfig";
 import { useCategories } from "@/lib/hooks/useCategories";
 import { useDifficultyLevels } from "@/lib/hooks/useDifficultyLevels";
 import { useKeywords } from "@/lib/hooks/useKeywords";

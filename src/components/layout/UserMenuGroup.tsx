@@ -5,7 +5,7 @@ import { Text } from "tamagui";
 import { useAuthStore } from "@/lib/stores/auth-store";
 import { useMenuStore } from "@/components/layout/menu-store";
 import { useHasMounted } from "@/lib/hooks/useHasMounted";
-import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
+import { GuardedLink } from "@/features/auth/components/GuardedLink";
 import styles from "@/components/layout/Menu.module.css";
 
 // ハンバーガーメニュー内のログイン状態別リンク・ログアウトを表示する

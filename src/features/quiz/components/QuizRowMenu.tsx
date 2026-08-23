@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutListRowMenu } from "@/components/ui/layout-blocks/LayoutListRowMenu";
-import { QuizDeleteConfirmDialog } from "@/components/quiz/quiz/QuizDeleteConfirmDialog";
-import { LoginRequiredDialog } from "@/components/quiz/auth/LoginRequiredDialog";
+import { QuizDeleteConfirmDialog } from "@/features/quiz/components/QuizDeleteConfirmDialog";
+import { LoginRequiredDialog } from "@/features/auth/components/LoginRequiredDialog";
 import { useUserProfile } from "@/lib/hooks/useUserProfile";
-import type { QuizRow } from "@/components/quiz/quiz/QuizListItemsConfig";
+import type { QuizRow } from "@/features/quiz/components/QuizListItemsConfig";
 
 export type QuizRowMenuProps = {
   row: QuizRow;
