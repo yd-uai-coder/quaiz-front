@@ -1,4 +1,4 @@
-import { NotFoundContent } from "@/components/quiz/not-found/NotFoundContent";
+import { NotFoundContent } from "@/components/errors/NotFoundContent";
 
 export default function NotFound() {
   return <NotFoundContent />;

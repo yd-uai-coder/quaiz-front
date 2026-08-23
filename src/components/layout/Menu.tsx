@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { XStack, YStack, Text } from "tamagui";
-import { useMenuStore } from "@/lib/stores/menu-store";
+import { useMenuStore } from "@/components/layout/menu-store";
 import { MenuToggleButton } from "@/components/ui/primitives/MenuToggleButton";
 import styles from "./Menu.module.css";
-import { HierarchicalMenu } from "@/components/quiz/layout/HierarchicalMenu"
+import { HierarchicalMenu } from "@/components/layout/HierarchicalMenu"
 
 
 // 開閉可能なサイドメニュー(階層メニューとHOMEリンクを表示)

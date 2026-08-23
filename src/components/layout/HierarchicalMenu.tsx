@@ -4,11 +4,11 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Accordion, Square, Text, YStack } from "tamagui";
-import { useMenuStore } from "@/lib/stores/menu-store";
+import { useMenuStore } from "@/components/layout/menu-store";
 import { MENU_TREE } from "@/lib/menu-tree";
 import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
-import { UserMenuGroup } from "@/components/quiz/layout/UserMenuGroup";
-import styles from "@/components/quiz/layout/Menu.module.css";
+import { UserMenuGroup } from "@/components/layout/UserMenuGroup";
+import styles from "@/components/layout/Menu.module.css";
 
 // メニュー項目をグループごとに開閉できる階層メニュー
 export function HierarchicalMenu() {

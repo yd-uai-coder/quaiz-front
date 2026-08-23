@@ -2,7 +2,7 @@
 
 import { Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "tamagui";
-import { useMenuStore } from "@/lib/stores/menu-store";
+import { useMenuStore } from "@/components/layout/menu-store";
 
 // サイドメニューの開閉を切り替える丸ボタン
 export function MenuToggleButton() {

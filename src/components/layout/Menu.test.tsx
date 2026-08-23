@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TamaguiProvider } from "tamagui";
-import tamaguiConfig from "../../../../tamagui.config";
+import tamaguiConfig from "../../../tamagui.config";
 import { Menu } from "./Menu";
-import { useMenuStore } from "@/lib/stores/menu-store";
+import { useMenuStore } from "@/components/layout/menu-store";
 
 function renderMenu() {
   return render(

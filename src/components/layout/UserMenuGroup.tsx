@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { Text } from "tamagui";
 import { useAuthStore } from "@/lib/stores/auth-store";
-import { useMenuStore } from "@/lib/stores/menu-store";
+import { useMenuStore } from "@/components/layout/menu-store";
 import { useHasMounted } from "@/lib/hooks/useHasMounted";
 import { GuardedLink } from "@/components/quiz/auth/GuardedLink";
-import styles from "@/components/quiz/layout/Menu.module.css";
+import styles from "@/components/layout/Menu.module.css";
 
 // ハンバーガーメニュー内のログイン状態別リンク・ログアウトを表示する
 export function UserMenuGroup() {
