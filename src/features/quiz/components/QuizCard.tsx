@@ -11,6 +11,16 @@ import { ApiError } from "@/lib/api/client";
 import { fetchSubmitAttempt } from "@/features/quiz/api/quizzes";
 import type { QuizAttemptResult, QuizOptionRead } from "@/features/quiz/api/types";
 import { useAuthStore } from "@/features/auth/stores/auth-store";
+import { useQuizStore } from "@/features/quiz/stores/quiz-store";
+import { useUserStore } from "@/features/auth/stores/user-store";
+
+// 回答送信成功時、マイページ(成績/お気に入り/間違えた問題/カテゴリ分布)が古いまま
+// にならないよう関連キャッシュを無効化する。コンポーネントはこれらのストアをフックとして
+// 使っていないため、getState()経由で直接呼ぶ。
+function invalidateAfterAnswer() {
+  useQuizStore.getState().invalidateAfterAnswer();
+  useUserStore.getState().invalidateSummary();
+}
 
 export type QuizCardProps = {
   quizId: string;
@@ -63,10 +73,15 @@ function OptionAnswerButton({
     if (!open) return;
     // 未認証なら送信しない
     if (!accessToken) return;
-    attemptPromiseRef.current = fetchSubmitAttempt(quizId, { corrected: option.is_correct }).catch((e) => {
-      // fire-and-forget。失敗してもお気に入りPOSTの足止めはしない(下のawaitで吸収する)。
-      handleAttemptError(e);
-    });
+    attemptPromiseRef.current = fetchSubmitAttempt(quizId, { corrected: option.is_correct })
+      .then((result) => {
+        invalidateAfterAnswer();
+        return result;
+      })
+      .catch((e) => {
+        // fire-and-forget。失敗してもお気に入りPOSTの足止めはしない(下のawaitで吸収する)。
+        handleAttemptError(e);
+      });
   }
 
   // お気に入り登録の確認ダイアログを開きAPIへ送信する
@@ -77,10 +92,14 @@ function OptionAnswerButton({
     } catch {
       // 上のcatchで既に握り潰されているため通常到達しないが、念のため。
     }
-    fetchSubmitAttempt(quizId, { corrected: option.is_correct, favorite: true }).catch((e) => {
-      // fire-and-forget。
-      handleAttemptError(e);
-    });
+    fetchSubmitAttempt(quizId, { corrected: option.is_correct, favorite: true })
+      .then(() => {
+        invalidateAfterAnswer();
+      })
+      .catch((e) => {
+        // fire-and-forget。
+        handleAttemptError(e);
+      });
   }
 
   return (

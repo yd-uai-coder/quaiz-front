@@ -87,6 +87,9 @@ type QuizStore = {
   latestQuizzesFetchedAt: number | null;
   latestQuizzesLastKey: string | null;
   fetchLatestQuizzes: (limit?: number, options?: FetchOptions) => Promise<void>;
+
+  // クイズ回答(お気に入り登録・正誤記録)成功時に、影響を受けるキャッシュを無効化する。
+  invalidateAfterAnswer: () => void;
 };
 
 export const useQuizStore = create<QuizStore>((set, get) => ({
@@ -326,4 +329,11 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       });
     }
   },
+
+  invalidateAfterAnswer: () =>
+    set({
+      favoriteQuizzesFetchedAt: null,
+      missedQuizzesFetchedAt: null,
+      answeredQuizzesFetchedAt: null,
+    }),
 }));

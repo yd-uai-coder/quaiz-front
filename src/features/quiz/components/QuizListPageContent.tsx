@@ -56,9 +56,13 @@ export function QuizListPageContent({ initialQuizzes }: QuizListPageContentProps
   const [filterValue, setFilterValue] = useState<DataFilterMultipleValue>(() => {
     const category = searchParams.get("category");
     const keyword = searchParams.get("keyword");
+    const favoriteOnly = searchParams.get("favoriteOnly");
+    const incorrectOnly = searchParams.get("incorrectOnly");
     return {
       ...(category ? { category } : {}),
       ...(keyword ? { keywords: [keyword] } : {}),
+      ...(favoriteOnly === "true" ? { favoriteOnly: true } : {}),
+      ...(incorrectOnly === "true" ? { incorrectOnly: true } : {}),
     };
   });
   const [sortValue, setSortValue] = useState<QuizSortValue>("newest");
@@ -98,12 +102,18 @@ export function QuizListPageContent({ initialQuizzes }: QuizListPageContentProps
     setSyncedSearchParamsString(searchParamsString);
     const category = searchParams.get("category");
     const keyword = searchParams.get("keyword");
+    const favoriteOnly = searchParams.get("favoriteOnly");
+    const incorrectOnly = searchParams.get("incorrectOnly");
     setFilterValue((prev) => {
       const next = { ...prev };
       if (category) next.category = category;
       else delete next.category;
       if (keyword) next.keywords = [keyword];
       else delete next.keywords;
+      if (favoriteOnly === "true") next.favoriteOnly = true;
+      else delete next.favoriteOnly;
+      if (incorrectOnly === "true") next.incorrectOnly = true;
+      else delete next.incorrectOnly;
       return next;
     });
     resetPage();

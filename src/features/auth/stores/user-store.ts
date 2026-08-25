@@ -1,7 +1,10 @@
 import { create } from "zustand";
 import { fetchUserProfile, fetchUserSummary } from "@/features/auth/api/auth";
 import type { AsyncStatus } from "@/lib/api/types";
+import { isCacheFresh } from "@/lib/api/cache";
 import type { UserRead, UserSummary } from "@/features/auth/api/types";
+
+type FetchOptions = { force?: boolean };
 
 type UserStore = {
   profile: UserRead | null;
@@ -13,7 +16,9 @@ type UserStore = {
   summary: UserSummary | null;
   summaryStatus: AsyncStatus;
   summaryError: string | null;
-  fetchSummary: () => Promise<void>;
+  summaryFetchedAt: number | null;
+  fetchSummary: (options?: FetchOptions) => Promise<void>;
+  invalidateSummary: () => void;
 };
 
 export const useUserStore = create<UserStore>((set, get) => ({
@@ -38,16 +43,22 @@ export const useUserStore = create<UserStore>((set, get) => ({
   summary: null,
   summaryStatus: "idle",
   summaryError: null,
+  summaryFetchedAt: null,
   // 正解数/回答数の集計を取得する
-  fetchSummary: async () => {
+  fetchSummary: async (options) => {
+    const state = get();
     // 取得中なら重複実行しない
-    if (get().summaryStatus === "loading") return;
+    if (state.summaryStatus === "loading") return;
+    // 既に取得済みでキャッシュが新鮮なら再取得しない(回答後はinvalidateSummary()で無効化される)
+    if (!options?.force && state.summaryStatus === "success" && isCacheFresh(state.summaryFetchedAt)) return;
     set({ summaryStatus: "loading", summaryError: null });
     try {
       const summary = await fetchUserSummary();
-      set({ summary, summaryStatus: "success" });
+      set({ summary, summaryStatus: "success", summaryFetchedAt: Date.now() });
     } catch (e) {
       set({ summaryStatus: "error", summaryError: e instanceof Error ? e.message : "取得に失敗しました" });
     }
   },
+  // 回答送信などの後、次回fetchSummaryで必ず再取得させる
+  invalidateSummary: () => set({ summaryFetchedAt: null }),
 }));
