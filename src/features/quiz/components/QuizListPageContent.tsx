@@ -49,7 +49,18 @@ export type QuizListPageContentProps = {
 export function QuizListPageContent({ initialQuizzes }: QuizListPageContentProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [filterValue, setFilterValue] = useState<DataFilterMultipleValue>({});
+  // 初回マウント時点でURLにcategory/keywordクエリパラメータが付いている場合
+  // (トップページ/サイドバーのカテゴリー・キーワードクリックからの遷移)に備え、
+  // 遅延初期化でfilterValueへ反映しておく。マウント後のクエリパラメータ変化は
+  // 下のsearchParamsString比較ロジックが処理する。
+  const [filterValue, setFilterValue] = useState<DataFilterMultipleValue>(() => {
+    const category = searchParams.get("category");
+    const keyword = searchParams.get("keyword");
+    return {
+      ...(category ? { category } : {}),
+      ...(keyword ? { keywords: [keyword] } : {}),
+    };
+  });
   const [sortValue, setSortValue] = useState<QuizSortValue>("newest");
 
   // GET /api/v1/quizzesはカテゴリ/難易度での絞り込みやソート用のクエリパラメータを
@@ -71,15 +82,12 @@ export function QuizListPageContent({ initialQuizzes }: QuizListPageContentProps
     pageSize: 8,
   });
 
-  // トップページ/サイドバーのカテゴリー・キーワードクリックからの遷移時、URLの
-  // category/keywordクエリパラメータを絞り込み値として反映する。バックエンドへは
-  // 絞り込み無しで全件取得したまま(上のuseQuizzes)で、あくまでクライアント側の
-  // useFilterSortPaginationへ渡す値として使うだけ。
-  // useStateの遅延初期化は初回マウント時にしか実行されないため、サイドバーが常時
-  // 表示されている/quiz自身から別のキーワード/カテゴリーへ遷移した場合(同一ルート・
-  // 検索パラメータのみの変更)には反映されなかった。useEffectでのsetStateはESLintの
-  // react-hooks/set-state-in-effectに引っかかる(カスケード再レンダーの原因になりうる)
-  // ため、Reactが推奨する「レンダー中に前回値と比較して調整する」パターンを使う
+  // 上のfilterValue遅延初期化は初回マウント時にしか実行されないため、サイドバーが常時
+  // 表示されている/quiz自身から別のキーワード/カテゴリーへ遷移した場合(同一コンポーネントが
+  // 再マウントされずクエリパラメータだけ変わるケース)には反映されない。それを補うため、
+  // マウント後のクエリパラメータ変化はここで検知して反映する。useEffectでのsetStateは
+  // ESLintのreact-hooks/set-state-in-effectに引っかかる(カスケード再レンダーの原因になり
+  // うる)ため、Reactが推奨する「レンダー中に前回値と比較して調整する」パターンを使う
   // (https://react.dev/reference/react/useState#storing-information-from-previous-renders)。
   // パラメータが無い場合は該当フィールドをfilterValueから削除する(DataFilterMultipleは
   // 未指定キーをfield.initialValueとして扱うため、削除=絞り込み無しに戻すことになる)。

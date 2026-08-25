@@ -38,6 +38,7 @@ type QuizStore = {
   generateStatus: AsyncStatus;
   generateError: string | null;
   generateQuiz: (body: QuizGenerateRequest) => Promise<boolean>;
+  resetGenerate: () => void;
 
   updateStatus: AsyncStatus;
   updateError: string | null;
@@ -158,6 +159,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       return false;
     }
   },
+  resetGenerate: () => set({ generated: null, generateStatus: "idle", generateError: null }),
 
   updateStatus: "idle",
   updateError: null,

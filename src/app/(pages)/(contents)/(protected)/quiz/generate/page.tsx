@@ -3,7 +3,7 @@
 // ISR化の対象外(カテゴリ/難易度/キーワードの選択肢自体は公開データだが、ページ全体としては
 // 要ログイン・ミューテーション中心のためクライアント側取得のままとする)。
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -34,11 +34,20 @@ export default function QuizGeneratePage() {
   const { categories } = useCategories();
   const { difficultyLevels } = useDifficultyLevels();
   const { keywords } = useKeywords();
-  const { generated, generateStatus, generateError, generateQuiz } = useQuizStore();
+  const { generated, generateStatus, generateError, generateQuiz, resetGenerate } = useQuizStore();
   const { items: shuffledOptions } = useShuffle(generated?.options ?? []);
   // 1度生成に成功したら、このページ滞在中(=再マウントされるまで)はボタンを非活性のままにする。
   // generateStatusは失敗時"error"→再試行可能に戻るが、こちらは成功後ずっとtrueのまま。
   const [hasGenerated, setHasGenerated] = useState(false);
+
+  // ストア(useQuizStore)はページを離れても破棄されないモジュール単位のシングルトンのため、
+  // このページを離れる際にgenerated/generateStatusをリセットしておく。こうしないと、次に
+  // このページを再訪した瞬間に前回生成したクイズがそのまま表示されてしまう
+  // (マウント時にリセットすると一瞬前回データが見えてから消えるチラつきが出るため、
+  // アンマウント時=離脱時にリセットする)。
+  useEffect(() => {
+    return () => resetGenerate();
+  }, [resetGenerate]);
 
   const { control, handleSubmit } = useForm<GenerateFormValues>({
     resolver: zodResolver(generateSchema),
