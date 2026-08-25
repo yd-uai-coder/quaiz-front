@@ -72,7 +72,7 @@ function LoginPageContent() {
               value={field.value}
               onChangeText={field.onChange}
               errorMessage={fieldState.error?.message}
-              placeHolder="ユーザー名"
+              placeholder="ユーザー名"
               />
           )}
         />
