@@ -24,7 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           { paddingHorizontal: "$6"}
         }
       >
-        <YStack alignItems="end">
+        <YStack alignItems="flex-end">
             <UserMenu/>
         </YStack>
         {children}

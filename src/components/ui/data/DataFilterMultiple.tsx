@@ -62,8 +62,9 @@ export function DataFilterMultiple<T>({ fields, value, onChange }: DataFilterMul
           key={field.id}
           flexBasis="100%"
           $md={{
-            paddingHorizontal:"16px",
-            flexBasis: "calc(50% - 8px)",
+            paddingHorizontal: "16px",
+            // Tamagui/RNの型はcalc()を許容しないが、CSSベースの描画では問題なく機能する
+            flexBasis: "calc(50% - 8px)" as unknown as number,
           }}
           >
           {field.render(value[field.id] ?? field.initialValue, (next) =>
