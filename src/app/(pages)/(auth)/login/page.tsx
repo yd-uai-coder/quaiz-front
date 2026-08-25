@@ -1,4 +1,6 @@
 "use client";
+// CSR判断: データ取得を伴わないフォーム送信ページで、ログイン状態の判定もlocalStorage
+// (zustand永続化)依存のため、ISR化の対象外(サーバー側で先読みできるデータが無い)。
 
 import { Suspense } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -9,13 +11,13 @@ import { Text, YStack } from "tamagui";
 import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { StyledButton } from "@/components/ui/primitives/StyledButton";
-import InputEmail from "@/components/ui/form/InputEmail";
+import InputSimpleText from "@/components/ui/form/InputSimpleText";
 import InputPassword from "@/components/ui/form/InputPassword";
-import { applyRules, requiredText, validEmail } from "@/lib/schemas/validation-rules";
+import { applyRules, requiredText } from "@/lib/schemas/validation-rules";
 import { useAuthStore } from "@/features/auth/stores/auth-store";
 
 const loginSchema = z.object({
-  email: applyRules(z.string(), requiredText("メールアドレス"), validEmail("メールアドレス")),
+  displayName: applyRules(z.string(), requiredText("ユーザー名")),
   password: applyRules(z.string(), requiredText("パスワード")),
 });
 
@@ -37,11 +39,11 @@ function LoginPageContent() {
   const authError = useAuthStore((s) => s.error);
   const { control, handleSubmit } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: { displayName: "", password: "" },
   });
 
   async function onLogin(values: LoginFormValues) {
-    const ok = await login(values.email, values.password);
+    const ok = await login(values.displayName, values.password);
     if (ok) {
       const redirect = searchParams.get("redirect");
       router.push(redirect && redirect.startsWith("/") ? redirect : "/");
@@ -60,15 +62,17 @@ function LoginPageContent() {
       <StyledHeader label="ログイン" />
       <YStack gap="$3">
         <Controller
-          name="email"
+          name="displayName"
           control={control}
           render={({ field, fieldState }) => (
-            <InputEmail
+            <InputSimpleText
+              label="ユーザー名"
               width="100%"
               labelWidth={92}
               value={field.value}
               onChangeText={field.onChange}
               errorMessage={fieldState.error?.message}
+              placeHolder="ユーザー名"
               />
           )}
         />

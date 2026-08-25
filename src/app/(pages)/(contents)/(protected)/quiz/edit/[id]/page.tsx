@@ -1,4 +1,6 @@
 "use client";
+// CSR判断: RequireAuth配下、PATCH /quizzes/{id}によるミューテーション(選択肢編集)が
+// 主目的のためISR化の対象外。
 
 import { useEffect } from "react";
 import { useParams } from "next/navigation";

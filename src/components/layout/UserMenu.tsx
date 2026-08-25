@@ -30,7 +30,7 @@ export function UserMenu() {
     );
   }
 
-  const displayName = profile ? `${profile.display_name ?? profile.email}さん` : "...";
+  const displayName = profile ? `${profile.display_name}さん` : "...";
 
   return (
     <Menu>

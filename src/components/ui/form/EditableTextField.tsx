@@ -3,6 +3,7 @@
 import type { ReactElement } from "react";
 import { cloneElement, useState } from "react";
 import { Popover, Text } from "tamagui";
+import { StyledButton } from "@/components/ui/primitives/StyledButton";
 
 type EditableInputProps = {
   value?: string;
@@ -32,6 +33,7 @@ export function EditableTextField({
   defaultValue,
   onValueChange,
   placeholder = "",
+  confirmLabel = "確定",
   width,
 }: EditableTextFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
@@ -90,12 +92,16 @@ export function EditableTextField({
       <Popover.Content
         zIndex={400}
         padding="$2"
+        gap="$2"
         borderWidth={1}
         borderColor="$borderColor"
         elevation="$4"
         disableFocusScope
         backgroundColor="$color2"
       >
+        <StyledButton size="$2" onPress={commit}>
+          {confirmLabel}
+        </StyledButton>
       </Popover.Content>
     </Popover>
   );

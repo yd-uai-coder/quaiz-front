@@ -49,7 +49,7 @@ export type QuizListItem = {
   category: CategoryRead;
   difficulty_level: DifficultyLevelRead;
   keywords: KeywordRead[];
-  created_by_id: string;
+  created_by_id: string | null;
   created_at: string;
   my_attempt: QuizAttemptRead | null;
 };

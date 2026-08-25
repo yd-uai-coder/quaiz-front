@@ -17,7 +17,7 @@ export type QuizRowMenuProps = {
   onDeleted: () => void;
 };
 
-// 作成者本人にのみ編集/削除メニューを表示する行メニュー
+// 作成者本人またはADMINにのみ編集/削除メニューを表示する行メニュー
 export function QuizRowMenu({ row, onDeleted }: QuizRowMenuProps) {
   const { profile } = useUserProfile();
   const router = useRouter();
@@ -25,8 +25,10 @@ export function QuizRowMenu({ row, onDeleted }: QuizRowMenuProps) {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [sessionExpiredOpen, setSessionExpiredOpen] = useState(false);
 
-  // 作成者本人でなければ何も表示しない
-  if (row.created_by_id !== profile?.id) return null;
+  // 作成者本人でもADMINでもなければ何も表示しない
+  const isOwner = row.created_by_id === profile?.id;
+  const isAdmin = profile?.role === "ADMIN";
+  if (!isOwner && !isAdmin) return null;
 
   return (
     <>

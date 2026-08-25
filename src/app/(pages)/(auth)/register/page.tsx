@@ -1,4 +1,6 @@
 "use client";
+// CSR判断: データ取得を伴わないフォーム送信ページで、ログイン中判定もlocalStorage
+// (zustand永続化)依存のため、ISR化の対象外(サーバー側で先読みできるデータが無い)。
 
 import { Suspense, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -10,9 +12,8 @@ import { StyledCard } from "@/components/ui/primitives/StyledCard";
 import { StyledHeader } from "@/components/ui/primitives/StyledHeader";
 import { StyledButton } from "@/components/ui/primitives/StyledButton";
 import InputSimpleText from "@/components/ui/form/InputSimpleText";
-import InputEmail from "@/components/ui/form/InputEmail";
 import InputPassword from "@/components/ui/form/InputPassword";
-import { applyRules, requiredText, validEmail, fieldsMatch, fieldsNotEqual } from "@/lib/schemas/validation-rules";
+import { applyRules, requiredText, fieldsMatch, fieldsNotEqual } from "@/lib/schemas/validation-rules";
 import { fetchRegister } from "@/features/auth/api/auth";
 import { useAuthStore } from "@/features/auth/stores/auth-store";
 import { useHasMounted } from "@/hooks/useHasMounted";
@@ -20,7 +21,6 @@ import { useHasMounted } from "@/hooks/useHasMounted";
 const registerSchema = applyRules(
   z.object({
     username: applyRules(z.string(), requiredText("ユーザー名")),
-    email: applyRules(z.string(), requiredText("メールアドレス"), validEmail("メールアドレス")),
     password: applyRules(z.string(), requiredText("パスワード")),
     passwordConfirm: applyRules(z.string(), requiredText("確認用パスワード")),
   }),
@@ -48,7 +48,7 @@ function RegisterPageContent() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { control, handleSubmit } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { username: "", email: "", password: "", passwordConfirm: "" },
+    defaultValues: { username: "", password: "", passwordConfirm: "" },
   });
 
   const redirect = searchParams.get("redirect");
@@ -65,9 +65,9 @@ function RegisterPageContent() {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      await fetchRegister({ email: values.email, password: values.password, display_name: values.username });
+      await fetchRegister({ display_name: values.username, password: values.password });
       // 登録APIはトークンを返さないため、続けてログインして自動的にログイン状態にする。
-      const ok = await login(values.email, values.password);
+      const ok = await login(values.username, values.password);
       if (ok) {
         router.push(redirectTarget ?? "/");
       } else {
@@ -102,19 +102,7 @@ function RegisterPageContent() {
               value={field.value}
               onChangeText={field.onChange}
               errorMessage={fieldState.error?.message}
-            />
-          )}
-        />
-        <Controller
-          name="email"
-          control={control}
-          render={({ field, fieldState }) => (
-            <InputEmail
-              width="100%"
-              labelWidth={92}
-              value={field.value}
-              onChangeText={field.onChange}
-              errorMessage={fieldState.error?.message}
+              placeHolder="ユーザー名"
             />
           )}
         />

@@ -1,5 +1,9 @@
 "use client";
+// CSR判断: RequireAuth配下、POST /quizzes/generateへのフォーム送信が主目的のため
+// ISR化の対象外(カテゴリ/難易度/キーワードの選択肢自体は公開データだが、ページ全体としては
+// 要ログイン・ミューテーション中心のためクライアント側取得のままとする)。
 
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -32,6 +36,9 @@ export default function QuizGeneratePage() {
   const { keywords } = useKeywords();
   const { generated, generateStatus, generateError, generateQuiz } = useQuizStore();
   const { items: shuffledOptions } = useShuffle(generated?.options ?? []);
+  // 1度生成に成功したら、このページ滞在中(=再マウントされるまで)はボタンを非活性のままにする。
+  // generateStatusは失敗時"error"→再試行可能に戻るが、こちらは成功後ずっとtrueのまま。
+  const [hasGenerated, setHasGenerated] = useState(false);
 
   const { control, handleSubmit } = useForm<GenerateFormValues>({
     resolver: zodResolver(generateSchema),
@@ -40,11 +47,12 @@ export default function QuizGeneratePage() {
 
   // 選択したカテゴリー等でクイズを生成する
   async function onGenerate(values: GenerateFormValues) {
-    await generateQuiz({
+    const ok = await generateQuiz({
       category_id: values.categoryId,
       difficulty_level_id: values.difficultyLevelId || null,
       keywords: values.keywords,
     });
+    if (ok) setHasGenerated(true);
   }
 
   return (
@@ -97,9 +105,19 @@ export default function QuizGeneratePage() {
       </YStack>
       {/* 生成エラー時のみメッセージ表示 */}
       {generateStatus === "error" ? <Text color="$red9">{generateError}</Text> : null}
-      <StyledButton disabled={generateStatus === "loading"} onPress={handleSubmit(onGenerate)}>
+      <StyledButton
+        disabled={generateStatus === "loading" || hasGenerated}
+        disabledStyle={{ backgroundColor: "$gray8", opacity: 0.6 }}
+        onPress={handleSubmit(onGenerate)}
+      >
         {generateStatus === "loading" ? "生成中..." : "クイズを生成する"}
       </StyledButton>
+      {/* 生成済みなら再生成できない旨を案内(別のクイズを作るにはページ遷移が必要) */}
+      {hasGenerated ? (
+        <Text color="$color10" fontSize="$3">
+          このページでは1度だけ生成できます。別のクイズを作るにはページを離れて開き直してください。
+        </Text>
+      ) : null}
       {/* 生成成功時のみ結果カードを表示 */}
       {generateStatus === "success" && generated && (
         <QuizCard

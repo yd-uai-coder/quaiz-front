@@ -2,11 +2,11 @@ import { apiFetch } from "@/lib/api/client";
 import type { TokenPair, UserRead, UserSummary } from "@/features/auth/api/types";
 
 export type LoginRequest = {
-  email: string;
+  display_name: string;
   password: string;
 };
 
-// メール/パスワードでログインしトークンを取得する
+// ユーザー名/パスワードでログインしトークンを取得する
 export function fetchLogin(body: LoginRequest): Promise<TokenPair> {
   return apiFetch<TokenPair>("/api/v1/auth/login", {
     method: "POST",
@@ -22,10 +22,17 @@ export function fetchLogout(refreshToken: string): Promise<void> {
   });
 }
 
+// リフレッシュトークンでアクセストークンを再発行する(同時にリフレッシュトークンもローテーションされる)
+export function fetchRefresh(refreshToken: string): Promise<TokenPair> {
+  return apiFetch<TokenPair>("/api/v1/auth/refresh", {
+    method: "POST",
+    body: JSON.stringify({ refresh_token: refreshToken }),
+  });
+}
+
 export type RegisterRequest = {
-  email: string;
+  display_name: string;
   password: string;
-  display_name?: string;
 };
 
 // 新規ユーザーを登録する

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next + Tamagui Templates",
-  description: "Next.js + Tamagui UI template collection",
+  title: "QUAIz",
+  description: "AI Powered Quiz Generator",
   icons: {
     icon: "/favicon.svg",
   },

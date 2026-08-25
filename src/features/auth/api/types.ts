@@ -1,8 +1,7 @@
 export type UserRole = "USER" | "ADMIN";
 
 export type UserRead = {
-  email: string;
-  display_name: string | null;
+  display_name: string;
   id: string;
   is_active: boolean;
   role: UserRole;

@@ -1,4 +1,6 @@
 "use client";
+// CSR判断: RequireAuth配下で、mine=true等の完全にパーソナライズされたユーザー固有データ
+// (作成したクイズ・お気に入り・間違えた問題)のみを扱うため、ISR化の対象外。
 
 import { useRouter } from "next/navigation";
 import { H2, Text, YStack, XStack } from "tamagui";
